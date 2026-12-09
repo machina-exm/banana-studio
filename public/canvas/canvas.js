@@ -46,7 +46,7 @@ const svgEl = (tag, attrs = {}) => {
 const NAME_RE = /@?\bAmir[\s_-]*Mushich\b|@AmirMushich|\bAmir\b/gi;
 const sanitize = (s) => String(s ?? "").replace(NAME_RE, "top designers");
 /** g_amir_b01-card-porsche-front → b01-card-porsche-front */
-const slug = (id) => String(id).replace(/^g_(?:amir2?|pack3|mega|insane|base)_/, "").replace(/_(anana3|oimage|nana21)$/, (m, s) => ({ anana3: " · NB 3", oimage: " · PRO", nana21: " · NB 2.1" })[s]);
+const slug = (id) => String(id).replace(/^g_(?:amir2?|pack3|pack4|mega|insane|base)_/, "").replace(/_(anana3|oimage|nana21)$/, (m, s) => ({ anana3: " · NB 3", oimage: " · PRO", nana21: " · NB 2.1" })[s]);
 
 const fmtCost = (c) => (c == null ? "—" : `$${c < 0.1 ? c.toFixed(3) : c.toFixed(2)}`);
 const fmtMs = (ms) => (ms ? `${(ms / 1000).toFixed(1)}s` : "—");
@@ -118,6 +118,10 @@ const isChained = (g) => !!(g?.parentId || store.children.has(g?.id));
 const BASE = (re) => (g) => !g.presetId?.includes(":") && re.test(g.presetId ?? "");
 const P = (g) => g.presetId ?? "";
 const CATS = [
+  { key: "luxury8k", name: "8K Ultra-Luxury Macros (66MP)", sub: "native 8K · supercars · watches · leather · iPhone · high jewelry", c: "#EFFE4B",
+    test: (g) => P(g).startsWith("luxury-8k:") },
+  { key: "xviral", name: "Live X Viral Prompts (Day 1)", sub: "Vision Banana · real pixel art · 3D clay→PBR · flash candids · optics", c: "#F93332",
+    test: (g) => P(g).startsWith("x-viral:") },
   { key: "supercar", name: "Supercars & Luxury Macros", sub: "supercar · luxury-macro · industrial macro", c: "#EFFE4B",
     test: (g) => /^(supercar|luxury-macro|amir:macro)/.test(P(g)) || g.id.startsWith("g_pack3_m") || P(g) === "chain-edit:chain-supercar" },
   { key: "cards", name: "Collector Authenticity Cards", sub: "3-angle card chains · front → low 15° → probe 10°", c: "#FFB020",
@@ -679,7 +683,7 @@ const Inspector = {
       h("div.insp__sec", null, h("h2.insp__title", { text: slug(g.id) }), h("div.cfg", null, pills.map(([v, c]) => h("span", { class: c, text: v })))),
       h("div.insp__actions", null,
         canNode ? h("button.btn.btn--primary", { onclick: () => Nodes.openFor(g) }, pipe ? `Open in Node View · ${pipe.num}` : "Open in Node View") : null,
-        h("a.btn", { href: "/", target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, "Open in Banana Studio ↗"),
+        h("a.btn", { href: `/?gen=${encodeURIComponent(g.id)}`, target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, "Open in Banana Studio ↗"),
         h("a.btn", { href: (sv && g.layerMode === "vector" ? sv : o)?.url, target: "_blank", rel: "noopener", style: { textDecoration: "none" } }, "Full file ↗")),
       h("div.insp__sec", null, h("div.insp__sechead", null, h("span.caps", { text: "Prompt" }), h("span.insp__spacer"), copyBtn),
         h("pre.insp__prompt", { text: sanitize(g.prompt) })),

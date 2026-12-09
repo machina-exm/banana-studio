@@ -2010,6 +2010,9 @@ async function boot() {
     order.push(g.id);
   }
 
+  const wantedGen = new URLSearchParams(location.search).get("gen");
+  const initialSelected = wantedGen && byId[wantedGen] ? wantedGen : order[0];
+
   store.set((s) => ({
     ...s,
     session: {
@@ -2023,8 +2026,8 @@ async function boot() {
     gens: { byId, order },
     view: {
       ...s.view,
-      selectedId: order[0],
-      compare: { ...s.view.compare, a: order[1] ?? order[0], b: order[0] },
+      selectedId: initialSelected,
+      compare: { ...s.view.compare, a: order[1] ?? order[0], b: initialSelected },
     },
   }));
 }
