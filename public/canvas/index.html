@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banana Studio · Canvas</title>
+  <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EFFE4B' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M5 15.5c5.5 3.6 12.6.3 14.2-8.2'/%3E%3Cpath d='M19.2 7.3l.9-2.3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/canvas/canvas.css" />
+  <script type="module" src="/canvas/canvas.js"></script>
+</head>
+<body>
+<div class="app" id="app" data-mode="spatial">
+
+  <!-- ═══ TOP BAR ═══ -->
+  <header class="topbar glass" id="topbar">
+    <div class="topbar__left">
+      <a class="brand" href="/canvas/" aria-label="Banana Studio">
+        <svg class="brand__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <path d="M5 15.5c5.5 3.6 12.6.3 14.2-8.2"/><path d="M19.2 7.3l.9-2.3"/>
+        </svg>
+        <span class="brand__name">Banana <b>Studio</b></span>
+        <span class="brand__sub">NB 3</span>
+      </a>
+      <nav class="navlinks" aria-label="Banana Studio">
+        <a href="/demos/">Demos ↗</a>
+        <a href="/atelier/">Atelier ↗</a>
+        <a href="/" id="link-local-studio">Workbench ↗</a>
+      </nav>
+    </div>
+
+    <div class="seg" role="tablist" aria-label="View mode">
+      <button class="seg__btn" role="tab" data-mode="spatial" aria-selected="true"><span class="seg__num">1</span> Canvas</button>
+      <button class="seg__btn" role="tab" data-mode="nodes" aria-selected="false"><span class="seg__num">2</span> Node Workflows</button>
+      <span class="seg__thumb" aria-hidden="true"></span>
+    </div>
+
+    <div class="topbar__right">
+      <span class="stat mono" id="stat-count" title="Total generations">— gens</span>
+      <span class="stat stat--amber mono" id="stat-cost" title="Total spend" hidden>$—</span>
+      <button class="btn" id="btn-sync" title="Re-fetch /api/generations"><span class="live-dot"></span>Sync</button>
+      <div class="zoomctl">
+        <button class="btn btn--icon" id="btn-zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+        <button class="btn btn--zoom mono" id="btn-zoom-reset" title="Reset to 100% (0)">100%</button>
+        <button class="btn btn--icon" id="btn-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      </div>
+      <button class="btn" id="btn-fit" title="Fit all (F)">Fit All <kbd>F</kbd></button>
+      <button class="btn btn--icon" id="btn-camera" aria-pressed="false" title="4K camera mode (C)" aria-label="Camera mode">
+        <svg class="i"><use href="/icons.svg#i-video"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══ MODE 1: SPATIAL CANVAS ═══ -->
+  <section class="view view--spatial" id="view-spatial" aria-label="Spatial canvas">
+    <div class="viewport" id="sp-viewport">
+      <div class="world" id="sp-world"></div>
+    </div>
+    <div class="labels" id="sp-labels" aria-hidden="true"></div>
+    <nav class="rail glass" id="sp-rail" aria-label="Category boards"></nav>
+  </section>
+
+  <!-- ═══ MODE 2: NODE WORKFLOWS ═══ -->
+  <section class="view view--nodes" id="view-nodes" aria-label="Node workflows" hidden>
+    <div class="viewport viewport--nodes" id="nd-viewport">
+      <div class="world" id="nd-world">
+        <svg class="wires" id="nd-wires" width="1" height="1" aria-hidden="true"><defs id="nd-defs"></defs><g id="nd-wire-g"></g><g id="nd-pulse-g"></g></svg>
+        <div class="nodes" id="nd-nodes"></div>
+      </div>
+    </div>
+    <div class="pipebar glass" id="nd-pipebar" role="tablist" aria-label="Pipelines"></div>
+    <div class="flowctl">
+      <button class="btn btn--flow" id="btn-flow" aria-pressed="false" title="Animate the data wave (P)">
+        <span class="flow-ico" aria-hidden="true"></span>Flow Play <kbd>P</kbd>
+      </button>
+    </div>
+    <div class="legend glass hint" aria-hidden="true">
+      <span class="legend__i" style="--c:var(--w-prompt)">PROMPT</span>
+      <span class="legend__i" style="--c:var(--w-ref)">REF IMAGE</span>
+      <span class="legend__i" style="--c:var(--w-output)">OUTPUT</span>
+      <span class="legend__i" style="--c:var(--w-edit)">EDIT</span>
+      <span class="legend__i" style="--c:var(--w-layers)">LAYERS</span>
+    </div>
+  </section>
+
+  <!-- ═══ SHARED HUD ═══ -->
+  <div class="minimap glass" id="minimap" aria-label="Minimap">
+    <canvas id="minimap-canvas" width="440" height="280"></canvas>
+  </div>
+  <div class="hints hint mono" id="hints"></div>
+
+  <!-- ═══ INSPECTOR DRAWER ═══ -->
+  <aside class="inspector glass" id="inspector" aria-label="Inspector" aria-hidden="true">
+    <header class="insp__head">
+      <span class="insp__cat" id="insp-cat"></span>
+      <span class="insp__spacer"></span>
+      <span class="insp__nav mono hint" id="insp-pos"></span>
+      <button class="btn btn--icon" id="insp-prev" aria-label="Previous" title="Previous (←)">‹</button>
+      <button class="btn btn--icon" id="insp-next" aria-label="Next" title="Next (→)">›</button>
+      <button class="btn btn--icon" id="insp-close" aria-label="Close" title="Close (Esc)">✕</button>
+    </header>
+    <div class="insp__body" id="insp-body"></div>
+  </aside>
+
+  <!-- ═══ FULL LAYERS MODAL ═══ -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__scrim" data-close></div>
+    <div class="modal__card glass" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <header class="modal__head">
+        <span class="caps" style="color:var(--w-layers)">Layers</span>
+        <h2 class="modal__title" id="modal-title"></h2>
+        <span class="insp__spacer"></span>
+        <button class="btn btn--icon" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="modal__body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ═══ FULLSCREEN IMAGE LIGHTBOX ═══ -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox__scrim" data-lb-close></div>
+    <header class="lightbox__bar glass">
+      <span class="lightbox__title" id="lb-title"></span>
+      <span class="lightbox__pos mono" id="lb-pos"></span>
+      <span class="insp__spacer"></span>
+      <button class="btn btn--sm" id="lb-alpha" aria-pressed="false" title="Toggle alpha checkerboard (A)">▦ Alpha</button>
+      <button class="btn btn--sm" id="lb-zoom" aria-pressed="false" title="Toggle 1:1 zoom (Z)">1:1 Zoom</button>
+      <button class="btn btn--sm" id="lb-info" aria-pressed="true" title="Toggle prompt bar (I)">Prompt</button>
+      <button class="btn btn--sm" id="lb-copy" title="Copy prompt">Copy Prompt</button>
+      <button class="btn btn--icon" id="lb-close" data-lb-close aria-label="Close fullscreen" title="Close (Esc)">✕</button>
+    </header>
+    <button class="lightbox__nav lightbox__nav--prev glass" id="lb-prev" aria-label="Previous image" title="Previous (←)">‹</button>
+    <button class="lightbox__nav lightbox__nav--next glass" id="lb-next" aria-label="Next image" title="Next (→)">›</button>
+    <div class="lightbox__stage" id="lb-stage">
+      <img class="lightbox__img" id="lb-img" alt="" />
+    </div>
+    <footer class="lightbox__foot glass" id="lb-foot">
+      <div class="lightbox__meta mono" id="lb-meta"></div>
+      <p class="lightbox__prompt" id="lb-prompt"></p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="boot" id="boot"><div class="boot__spin"></div><span class="mono">Loading live generations…</span></div>
+</div>
+</body>
+</html>

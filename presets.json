@@ -1,0 +1,734 @@
+[
+  {
+    "id": "01a-cutaway-diorama",
+    "number": "01",
+    "option": "A",
+    "groupName": "YouTube Thumbnails",
+    "name": "Cutaway Diorama",
+    "badge": "16:9 · 90mm Tilt-Shift Macro",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A handmade cross-section model of an AI server you want to crawl inside: Fern/Vox opener energy, no face needed.",
+    "nb3Highlight": "Exact 1280x720 delivery size, no crop or resample before upload",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "2K",
+      "nb3ImageSize": "1280x720",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A handcrafted, museum-quality architectural cutaway model, photographed like the opening frame of a Fern documentary and the cover of Architectural Digest.\n\nSUBJECT: a monolithic matte-black AI server tower, built as a 40cm scale model, standing on an oiled walnut workbench. Its front-right wall is sliced away in a clean section cut, revealing three miniature interior levels:\n- bottom: a dense tangle of copper cooling pipes and racks of tiny amber vacuum tubes, glowing softly;\n- middle: a balsa-wood control room with 1:87 scale engineers at brass consoles;\n- top: a quiet white gallery where a tiny robotic arm paints a canvas.\nWarm tungsten micro-lamps glow inside each level and spill light onto the walnut grain.\n\nCOMPOSITION: the tower fills the right 60% of the frame at a 3/4 angle. The upper-left third is clean, deep shadow for a headline added later. Keep the bottom-right corner empty for the duration badge.\n\nCAMERA + LIGHT: Hasselblad X2D, 90mm tilt-shift macro at f/2.8, focal plane tilted so the middle level is razor sharp while the tower top and foreground grain fall away. One low warm key from camera left rakes across the walnut; a faint cool fill from behind outlines the tower.\n\nMATERIALS: visible balsa end-grain, glue seams, brushed brass, sanded matte paint, dust motes in the light beam.\n\nNo text, no faces, no human-scale people, no neon, no fog, no bananas."
+  },
+  {
+    "id": "01b-occluded-headline",
+    "number": "01",
+    "option": "B",
+    "groupName": "YouTube Thumbnails",
+    "name": "Monolith + Occluded Headline",
+    "badge": "16:9 · Z-Depth Type",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "One perfect object standing in front of a giant headline it partly hides: a Wired-cover still that reads at 168px.",
+    "nb3Highlight": "Exact 1280x720 + layered type behind subject (SVG_LAYERING can split headline for A/B title tests)",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "2K",
+      "nb3ImageSize": "1280x720",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A minimalist cover image in the language of a Wired cover and an A24 one-sheet.\n\nOBJECT: a palm-sized monolith of bead-blasted dark titanium, one face cut into a translucent amber glass prism, standing upright, dead center, on a slab of wet black basalt.\n\nHEADLINE: the words \"THE SHIFT\" set in an enormous condensed grotesque, warm off-white #EDE8DF, spanning 80% of the frame width, printed on a matte wall one meter BEHIND the object. The monolith stands in front of the type and physically hides part of the \"E\" and the \"S\" where the two words meet, yet the headline stays instantly readable. The type never overlaps the object.\n\nLIGHT: a hard edge light from upper right draws one bright line down the titanium edge; a soft overhead strip; a single vermilion #FF4F1F accent light hits only the amber glass and throws a small orange caustic onto the wet basalt. Everything around the type falls to near-black #0B0B0C.\n\nCAMERA: 100mm at f/5.6, eye level, frontal and symmetrical. Object tack sharp, type crisp.\n\nSURFACE: water beads on the basalt, micro scratches on the titanium.\n\nThe only text is \"THE SHIFT\". No logos, no glow, no particles, no clutter, no gradient sky."
+  },
+  {
+    "id": "01c-documentary-portrait",
+    "number": "01",
+    "option": "C",
+    "groupName": "YouTube Thumbnails",
+    "name": "Prestige Documentary Portrait",
+    "badge": "16:9 · 85mm Rembrandt",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A real, calm, magazine-grade host portrait with huge type tucked behind the shoulders. Authority instead of a fake scream.",
+    "nb3Highlight": "Identity lock from 1 ref + exact 1280x720, type rendered at Z-depth behind subject",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "2K",
+      "nb3ImageSize": "1280x720",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "01-thumb-host-ref.png",
+        "role": "IDENTITY",
+        "label": "Image 1 — STRICT IDENTITY ANCHOR (face, skull, beard, glasses, jacket)"
+      }
+    ],
+    "prompt": "A prestige documentary portrait for a YouTube thumbnail, in the language of HBO documentary key art and a New York Times Magazine cover.\n\nIDENTITY: Image 1 is the strict identity anchor. Keep this man's exact face, skull shape, beard line, skin tone, rimless glasses and black mandarin-collar jacket.\n\nPOSE: chest-up, body turned 30 degrees to camera left, head turned back to the lens, chin slightly down, mouth closed, a steady knowing look. Calm authority, not surprise. He sits on the right half of the 16:9 frame.\n\nTYPE: the giant headline \"NANO 3\" in a heavy high-contrast serif, bone white #EFEAE0, set high across the upper backdrop BEHIND him. Keep every character of \"NANO 3\" clearly readable — his scalp and shoulder softly overlap only the lower quarter of the \"O\" and \"3\", never hiding an entire letter. The type never sits in front of him.\n\nLIGHT: Rembrandt. One large soft key high camera-left leaves a small triangle of light on the shadow cheek, with deep falloff. A thin warm rim on the back of his scalp and beard separates him from a charcoal-umber #1A1714 backdrop. Catchlights in the glasses stay small.\n\nCAMERA: 85mm at f/2, focus on the near eye, fine grain, real pores, beard texture, natural specular on the scalp. No retouching.\n\nThe only text is \"NANO 3\". No open mouth, no pointing, no arrows, no glow, no emoji. Keep the bottom-right corner clear."
+  },
+  {
+    "id": "02a-direct-flash-elevator",
+    "number": "02",
+    "option": "A",
+    "groupName": "Ultra-Realistic AI Influencers",
+    "name": "Direct-Flash Late Night",
+    "badge": "4:5 · Contax T2 · Cinestill 800T",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A 1:40am point-and-shoot flash frame that looks pulled off a real film roll. It reads as a memory, not a render.",
+    "nb3Highlight": "Identity held from a single casting sheet across new scene, lighting and wardrobe; 4:5 native IG crop",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "2K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "MEDIUM",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "02-influencer-master-sheet.png",
+        "role": "IDENTITY",
+        "label": "Image 1 — 4-panel identity sheet, lock face 100%"
+      }
+    ],
+    "prompt": "A candid 35mm snapshot that looks pulled from a real film roll, not a photo shoot.\n\nIDENTITY: Image 1 is a 4-panel identity sheet. Keep this exact woman 100%: face shape, brows, eye shape and color, nose, lips, any beauty marks, skin tone, long dark wavy hair.\n\nSCENE: 1:40am inside a small brushed-steel apartment elevator in Tokyo. She is caught mid-turn, glancing back over her shoulder at the camera with half a smile, holding a convenience-store bag with a bottle of milk tea poking out. A worn black leather jacket over a grey tank top, small silver hoops, a few strands of hair damp from light rain.\n\nCAMERA: Contax T2 with the built-in direct flash at one meter, Cinestill 800T. The flash puts hard speculars on her cheekbone and the leather creases, throws a hard-edged shadow onto the scratched steel wall behind her, and falls off fast into dim green-tinted fluorescent light. Faint red halation around the brightest highlights, coarse 800-speed grain, slight vignetting, a touch of motion blur on the swinging bag.\n\nSKIN: visible pores, a little shine on the nose, flyaways, natural asymmetry.\n\nThe elevator floor display shows \"12\" in small red LEDs. No other text, no date stamp, no watermark, no beauty retouching, no studio polish."
+  },
+  {
+    "id": "02b-golden-hour-lisbon",
+    "number": "02",
+    "option": "B",
+    "groupName": "Ultra-Realistic AI Influencers",
+    "name": "Golden-Hour Lisbon Candid",
+    "badge": "4:5 · Leica M6 · Portra 400",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A friend's-eye film candid mid-laugh in backlit Lisbon light, warm enough to smell the coffee.",
+    "nb3Highlight": "Identity held across backlight + vellus-hair-level skin detail at 2160x2700",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "2K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "MEDIUM",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "02-influencer-master-sheet.png",
+        "role": "IDENTITY",
+        "label": "Image 1 — 4-panel identity sheet, lock face 100%"
+      }
+    ],
+    "prompt": "An across-the-table candid taken by a friend, Lisbon, late August, 7:40pm.\n\nIDENTITY: Image 1 is a 4-panel identity sheet. Keep this exact woman 100%: face shape, brows, eye shape and color, nose, lips, any beauty marks, skin tone, long dark wavy hair.\n\nSCENE: a small sidewalk café table in Alfama. She is caught mid-laugh, eyes almost closed, tucking wind-blown hair behind one ear. Wrinkled oat linen shirt, sleeves pushed up, thin gold chain. On the white marble table: an iced coffee sweating condensation, a half-eaten pastel de nata with crumbs, a folded paper napkin, her phone face-down.\n\nLIGHT: low golden sun directly behind her backlights the flyaways and the fine vellus hair on her cheek and forearm; a warm flare kisses the top of the frame. Dappled leaf shadows from a plane tree drift across her shirt and the table. Soft bounce from the marble lifts her face.\n\nCAMERA: Leica M6, 50mm Summicron at f/2, Kodak Portra 400 scanned on a Frontier: creamy highlight roll-off, warm true skin, fine grain. Blue-and-white azulejo tiles and a yellow tram melt into the background.\n\nReal skin texture, light freckles, no smoothing, not posing for the camera, no text."
+  },
+  {
+    "id": "02c-iphone-mirror-selfie",
+    "number": "02",
+    "option": "C",
+    "groupName": "Ultra-Realistic AI Influencers",
+    "name": "Raw iPhone Mirror Selfie",
+    "badge": "9:16 · iPhone 24mm · Zero Grade",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "An unedited camera-roll mirror selfie with a sharp messy room behind her. The most dangerous kind of real.",
+    "nb3Highlight": "Native 9:16 1080x1920 story size, phone-lens optics (low bokeh) instead of cinematic blur",
+    "defaultConfig": {
+      "aspectRatio": "9:16",
+      "imageSize": "2K",
+      "nb3ImageSize": "1080x1920",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "MEDIUM",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "02-influencer-master-sheet.png",
+        "role": "IDENTITY",
+        "label": "Image 1 — 4-panel identity sheet, lock face 100%"
+      }
+    ],
+    "prompt": "An unedited iPhone mirror selfie that would pass as a real Instagram story, straight off the camera roll.\n\nIDENTITY: Image 1 is a 4-panel identity sheet. Keep this exact woman 100%: face shape, brows, eye shape and color, nose, lips, any beauty marks, skin tone, long dark wavy hair.\n\nSCENE: Sunday, 11am, her lived-in apartment bedroom. She stands in front of a full-length leaning mirror with a faint smudge on the glass and a sticky note on its frame, holding an iPhone at chest height so the phone hides part of her chin, eyes on the phone screen, not the mirror. Washed heather-grey heavyweight hoodie, black bike shorts, white crew socks, hair in a loose claw clip with strands falling out.\n\nBACKGROUND, IN SHARP FOCUS (phone lens, almost no bokeh): unmade bed with rumpled oatmeal linen, a tote bag on a chair, a half-open closet, a water bottle and a charger cable on the floor, a plant on the windowsill.\n\nLIGHT: mixed and imperfect. Cool overcast daylight from a window on the left, a warm bedside lamp on the right, a visible color-temperature clash across her face. Flash off.\n\nCAMERA: iPhone main camera, 24mm f/1.78, computational HDR look, slight sharpening halos, sensor noise in the shadows, a small lens flare from the lamp. Unretouched skin with pores and faint under-eye creases.\n\nNo cinematic grade, no film look, no text overlays, no stickers, no UI."
+  },
+  {
+    "id": "03a-titanium-prism-hero",
+    "number": "03",
+    "option": "A",
+    "groupName": "Website / App Design Assets",
+    "name": "Titanium & Dichroic Prism Hero",
+    "badge": "16:9 · Right-Third · Obsidian",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "An Apple-keynote-grade sculptural hero with real rainbow caustics and 40% clean space for your H1.",
+    "nb3Highlight": "4K 3840x2160 native hero, deep blacks with no banding for dark landing pages",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A hero image for a premium developer-tool landing page, in the visual language of Apple product films and the Raycast and Linear homepages. It should read as a studio photograph of a real object.\n\nOBJECT: three interlocking rings of micro-bead-blasted dark anodized titanium, each a slightly different gunmetal tone, cradling a thick triangular prism of optical borosilicate glass. A thin dichroic coating makes the prism edges shift violet to amber. A single hard white beam enters the prism from the left and exits as a fanned spectrum that lands on the floor as razor-sharp rainbow caustics.\n\nCOMPOSITION: the object sits on the right third in a 3/4 view, slightly below eye level so it feels monumental. The left 40% is clean obsidian #07080B with only a faint floor reflection, reserved for a headline added later.\n\nSURFACE: a matte obsidian studio floor with a soft mirror reflection fading to black. No horizon line.\n\nLIGHT: one hard source for the beam; one long overhead softbox drawing a crisp highlight strip along each ring edge; deep true blacks everywhere else.\n\nNo text, no logos, no UI, no particles, no neon haze, no bloom."
+  },
+  {
+    "id": "03b-bento-diorama",
+    "number": "03",
+    "option": "B",
+    "groupName": "Website / App Design Assets",
+    "name": "Isometric Bento Diorama",
+    "badge": "16:9 · Clay + Frosted Acrylic",
+    "recommendedModel": "gemini-nano-banana-2.1",
+    "summary": "A tiny, tactile four-room product world you'd want to pick up. Feature-section art that isn't a stock icon.",
+    "nb3Highlight": "4K isometric geometry with clean silhouette for TRANSPARENT export onto any page color",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "An isometric miniature product diorama for a SaaS feature section, styled like a Teenage Engineering catalog crossed with a Kinfolk tabletop still life.\n\nTRAY: a raised rounded-square tray of matte warm-grey polymer clay, seen at a true 30-degree isometric angle, floating a few centimeters above a warm alabaster #F6F4EF seamless and casting one soft contact shadow. Thin clay walls divide it into four asymmetric compartments:\n1. top-left, the largest: a tiny synth desk with an orange-knob controller, grey keys and a 2-inch screen showing a simple waveform;\n2. top-right: a frosted acrylic vault holding stacked translucent amber cubes, like stored data;\n3. bottom-left: a satin brass rotary dial beside a small glass tube with a glowing sine-wave filament;\n4. bottom-right: a ceramic espresso cup with crema next to a 6cm bonsai juniper on raked sand.\n\nMATERIALS: soft-touch matte clay with faint fingerprint texture, frosted acrylic with an inner glow, satin brass, unglazed ceramic. Palette: alabaster, warm grey, amber, one signal-orange #FF5A1F accent.\n\nLIGHT: a large soft window light from upper left, gentle ambient occlusion in every corner, no hard shadows.\n\nGenerous empty margin around the tray. No text, no logos, no cartoon faces, no glossy plastic."
+  },
+  {
+    "id": "03c-risograph-spot-art",
+    "number": "03",
+    "option": "C",
+    "groupName": "Website / App Design Assets",
+    "name": "Swiss Risograph Spot Art",
+    "badge": "4:5 · 3-Ink Riso · Vector-Ready",
+    "recommendedModel": "gemini-nano-banana-2.1",
+    "summary": "Stripe Press-grade editorial spot art in exactly three soy inks, ready to split into vector layers.",
+    "nb3Highlight": "task=SVG_LAYERING → each ink plate comes back as its own editable vector layer",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "2K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "SVG_LAYERING",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "An editorial spot illustration for a long-form essay page, in the spirit of Stripe Press covers and Swiss Bauhaus posters, printed as a 3-color risograph on archival cotton cardstock #F6F2E9.\n\nIMAGE: a large architect's compass stands open, its legs straddling two monolithic arches. One leg's point rests on a small grid of squares; the other leg draws a perfect arc that becomes the edge of a rising half-sun. A tiny figure stands in one archway for scale.\n\nINKS, EXACTLY THREE: Prussian navy #13294B for structure and shadow, fluorescent vermilion #FF4F1F for the sun and one arch face, warm ochre #E2B459 for the ground and mid-tones. A fourth tone appears only where two inks overprint.\n\nPRINT TEXTURE: coarse halftone dots in every tonal area, slight ink starvation in big flats, visible paper fiber, 1mm plate misregistration so a hairline of paper shows along some edges.\n\nCOMPOSITION: flat, geometric, generous margins, built from clean circles, arcs and rectangles so each ink can be separated onto its own layer.\n\nNo text, no smooth gradients, no 3D rendering, no corporate Memphis people, no black outlines."
+  },
+  {
+    "id": "04a-keynote-hardware-hero",
+    "number": "04",
+    "option": "A",
+    "groupName": "App Mockups",
+    "name": "Keynote Hardware on Basalt",
+    "badge": "16:9 · Space Black · Dark UI",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "Apple-keynote hardware drama with a crisp, legible Linear-grade dashboard. Screens glow and nothing is muddy.",
+    "nb3Highlight": "4K screen-text fidelity: every figure legible at 3840x2160",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "An Apple-keynote-grade hardware hero shot.\n\nHARDWARE: a Space Black 16-inch MacBook Pro opened to 110 degrees and, beside it, a black titanium iPhone on a small stand, both at a dramatic 3/4 angle on a slab of honed volcanic basalt, with a thin smoked-glass shelf behind.\n\nSCREENS: a luminous dark-mode product dashboard in the design language of Linear and Raycast: near-black #0B0C0F panels, 1px #26272B hairlines, clean grotesk type.\n- Laptop: slim left nav, one large card labeled \"Launch Velocity\" with the figure \"$142,800\", a green delta \"+28.4%\", and a smooth sapphire-to-cyan spline area chart across the card.\n- iPhone: the same \"$142,800\" large, \"+28.4%\" below it, and a compact version of the spline.\nEvery figure razor sharp. All secondary labels are faint grey bars, not readable words.\n\nLIGHT: dark studio. A long overhead strip softbox draws a crisp specular line along the laptop lid edge and the iPhone's titanium frame; a low cool kicker grazes the basalt texture; the screens are self-lit and the brightest thing in frame.\n\nCAMERA: 50mm at f/8, low angle, both devices tack sharp, background falling to black.\n\nNo glare covering the screens, no fingerprints, no purple neon, no other text."
+  },
+  {
+    "id": "04b-handheld-cafe-iphone",
+    "number": "04",
+    "option": "B",
+    "groupName": "App Mockups",
+    "name": "Hand-Held in a Sunlit Café",
+    "badge": "4:5 · Leica Q3 28mm · Light UI",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A real hand, real window glare, a Flighty-calm screen. It looks like an App Store feature, not a template.",
+    "nb3Highlight": "Readable on-screen UI through a realistic diagonal reflection, 2160x2700",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "2K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A lifestyle photo for an App Store feature, shot on a Leica Q3, 28mm at f/1.7.\n\nHAND: a real human hand with natural skin texture, short clean nails, faint knuckle creases and a thin silver ring, holding a natural titanium iPhone upright over a sun-dappled travertine café table. Five fingers, natural grip.\n\nSETTING: an architect's café: concrete wall, oak bench, a flat white and an open sketchbook, all softly blurred behind.\n\nSCREEN: a flight-tracker app in the design language of Flighty, light mode, Apple Design Award polish.\n- Top: the route \"SFO → HND\" in large bold type.\n- Under it, a green status pill: \"ON TIME · GATE G4\".\n- Two times: \"11:40 AM\" on the left and \"3:25 PM\" on the right, joined by a thin curved arc with a small plane glyph at 40% progress.\n- Below, a quiet map card. All other UI as clean grey shapes, no extra readable text.\n\nLIGHT: morning sun through a multi-pane window lays a soft diagonal window-pane reflection across the top third of the glass, without hiding the route; leaf shadows on the table.\n\nFocus on the screen and thumb, background melting into creamy blur. Natural color, no HDR look, no floating phone."
+  },
+  {
+    "id": "04c-spatial-light-ui",
+    "number": "04",
+    "option": "C",
+    "groupName": "App Mockups",
+    "name": "Light-Mode Spatial UI",
+    "badge": "16:9 · Liquid Glass · Bento",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "An airy, sunlit macOS window that looks like a design award. Proof NB can design calm, not only dark and loud.",
+    "nb3Highlight": "4K UI text fidelity + 1px hairline precision; SVG_LAYERING can lift cards into editable layers",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "An Apple Design Award-level light-mode product shot for a productivity app, in the design language of Things 3 crossed with Arc.\n\nSCENE: a single macOS app window floats slightly tilted in space above a warm sunlit off-white #F2F1EE surface, casting a soft long shadow. A diagonal window-light shadow pattern falls across the background.\n\nWINDOW:\n- Left: a translucent liquid-glass sidebar with four items, \"Today\", \"Inbox\", \"Shipped\", \"Revenue\"; \"Today\" is selected.\n- Main area: a bento grid of pure white #FFFFFF cards with 1px #E6E6EA hairlines and soft 16px corners:\n  a large card titled \"Focus Score\" (printed once at top-left) with a bold \"94%\" centered inside a thin cobalt circular progress ring;\n  a wide card titled \"Weekly Output\" with seven slim rounded bars in muted slate and warm coral;\n  a tall card titled \"Active Milestones\" with three crisp legible checklist rows reading \"Design System v2\", \"iOS Beta Release\", and \"Launch Film Cut\" (each with a clean checkbox circle — no blank skeleton lines).\nOne calm accent blue #2F6BFF, used sparingly. San Francisco-style type, generous whitespace.\n\nLIGHT: airy gallery daylight from upper left; the glass sidebar refracts a hint of the warm background.\n\nCAMERA: long lens, a slight 10-degree perspective, everything crisp.\n\nNo other text, no dark mode, no gradients, no stock icons, no lorem ipsum."
+  },
+  {
+    "id": "05a-living-blueprint",
+    "number": "05",
+    "option": "A",
+    "groupName": "Architectural & Technical Plans",
+    "name": "Living Blueprint",
+    "badge": "16:9 · Hasselblad 90mm Tilt-Shift",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A Tokyo coffee house physically rising out of its own ink floor plan. Verified jaw-dropper on both live models.",
+    "nb3Highlight": "4K-8K print-grade detail: ink linework and miniature interiors resolve together",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "8K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "An architectural floor plan of a minimalist Tokyo courtyard coffee house, drawn in black ink on a large sheet of cream drafting paper spread across a warm walnut drafting table, and the building is physically rising out of the drawing.\n\nTHE RISE: along the drawn walls, real miniature architecture extrudes upward: pale cedar walls and board-formed concrete grow straight up out of the ink lines, so each wall exists as both a line and an actual partition. Inside the risen spaces:\n- a long cedar bar with a tiny brass espresso machine releasing a wisp of steam;\n- a sunken tatami seating area with low walnut tables;\n- at the center, an open-air courtyard of moss and river stones with a single red Japanese maple.\nWarm interior light glows from the risen rooms. Toward the bottom edge the plan stays flat ink, so the transition from drawing to building is visible.\n\nTABLE: a brass scale ruler, a mechanical pencil, a brass drafting triangle, eraser crumbs; the paper corners curl slightly. A small title block in the corner reads \"KISSA — GROUND FLOOR\".\n\nCAMERA: Hasselblad, 90mm tilt-shift macro, 45 degrees overhead, focal plane tilted so the courtyard is razor sharp and the ruler and far edge fall soft.\n\nLIGHT: low golden raking light from a window on the left; the miniature walls cast long shadows across the paper.\n\nArchitectural Digest editorial quality. No other text, no full-scale people, no CGI sheen."
+  },
+  {
+    "id": "05b-exploded-chronograph",
+    "number": "05",
+    "option": "B",
+    "groupName": "Architectural & Technical Plans",
+    "name": "Exploded Skeleton Chronograph",
+    "badge": "16:9 · Isometric · Swiss Callouts",
+    "recommendedModel": "gemini-nano-banana-2.1",
+    "summary": "A Swiss chronograph pulled apart into calibrated floating layers with hairline callouts. Engineering as jewelry.",
+    "nb3Highlight": "4K-8K exploded-view precision + crisp micro-labels (five verbatim callouts)",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "8K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A precision exploded isometric view of a Swiss skeleton mechanical chronograph, presented like a technical plate from a watchmaker's monograph and photographed in a studio.\n\nEXPLOSION: the watch is disassembled along one 30-degree isometric axis. Each layer floats in a calibrated 2cm gap, perfectly aligned on a shared center line. Top to bottom: domed sapphire crystal; grade 5 titanium case middle with brushed flanks; skeletonized movement bridge; balance wheel and escapement; gear train set with red ruby jewels; mainspring barrel; caseback with a sapphire window; titanium strap ends.\n\nBACKGROUND: warm matte charcoal #1A1B1E, seamless.\n\nCALLOUTS: five razor-thin white leader lines with small dot ends and clean 90-degree elbows, each ending in a small white Swiss grotesk label, aligned to a left and right margin column. Exactly these labels: \"SAPPHIRE DOME\", \"CAL. 01 BRIDGE\", \"RUBY JEWELS\", \"ESCAPEMENT\", \"GRADE 5 TITANIUM\".\n\nMATERIALS: anisotropic brushed titanium, polished bevels, Côtes de Genève striping, blued screws, deep red rubies, crystal-clear sapphire with faint reflections.\n\nLIGHT: soft overhead box plus two thin edge strips; every part sharp; no drop shadows on the background.\n\nNo other text, no numbers, no brand names, no glow."
+  },
+  {
+    "id": "05c-competition-board",
+    "number": "05",
+    "option": "C",
+    "groupName": "Architectural & Technical Plans",
+    "name": "Competition Board: Plan + Photo",
+    "badge": "16:9 · CAD ↔ Golden Hour",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "One sheet, two truths: a crisp CAD plan and the photo of the exact villa it describes, side by side.",
+    "nb3Highlight": "4K-8K + plan-to-photo spatial consistency in a single generation",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "8K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "An architecture competition presentation board, as published in Architectural Digest. Heavy matte gallery cotton paper #F5F3EE, landscape. One 1pt hairline divides the sheet.\n\nLEFT 45%: precise orthogonal black-line CAD drawings of a single-story courtyard villa:\n- a floor plan with a central courtyard, a long rectangular lap pool along one side, door swings, and walls drawn as solid black;\n- below it, a thin section elevation showing the flat roof cantilever and the pool depth;\n- a small north arrow and a scale bar;\n- bottom-left title block: \"CASA SOLIS — SHEET A-101\".\n\nRIGHT 55%: a full-bleed photograph of that exact villa, built in the Joshua Tree desert at golden hour: board-formed concrete walls, white oak screens, deep roof overhangs, the turquoise lap pool mirroring the building and a pink-orange sky, Joshua trees and boulders around it. Hasselblad with a 24mm tilt-shift lens, verticals perfectly straight, low sun skimming the concrete.\n\nThe plan and the photo must match: same courtyard, same pool position, same roof line.\n\nThe only text is \"CASA SOLIS — SHEET A-101\". No room labels, no dimension strings, no watermarks, no people."
+  },
+  {
+    "id": "06a-zero-gravity-water",
+    "number": "06",
+    "option": "A",
+    "groupName": "Product Mockups & Luxury Ads",
+    "name": "Zero-Gravity Water Sculpture",
+    "badge": "4:5 · 1/8000s · Caustics",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "The serum floats above still water inside a frozen spiral of crystal water. A surreal still with real optics.",
+    "nb3Highlight": "Product lock from 1 ref + legible label at 2160x2700 / 4K",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "4K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "06-product-bottle-ref.png",
+        "role": "PRODUCT",
+        "label": "Image 1 — KOVA LABS bottle, lock shape + label verbatim"
+      }
+    ],
+    "prompt": "A surreal, high-concept skincare campaign still, the kind that runs as a full-page ad in Kinfolk.\n\nPRODUCT: Image 1 is the product. Keep the exact KOVA LABS dropper bottle: matte black glass body, black rubber dropper bulb, cream label with \"KOVA LABS\" and \"PEPTIDE SERUM 03\" exactly as printed, same proportions and label layout.\n\nSCENE: the bottle levitates upright, perfectly still, a few centimeters above a mirror-calm pool of water set into pale limestone. Around it, frozen at 1/8000s, one spiral ribbon of crystal-clear water corkscrews up from the surface and wraps the bottle without touching it. A few droplets and three small white botanicals, chamomile flowers and a sprig of white heather, hang in the air.\n\nLIGHT: hard morning sun from upper left. The water ribbon scatters sharp rainbow caustics across the limestone; the still water holds a crisp reflection of the bottle; soft bounce from the stone fills the shadows.\n\nPALETTE: limestone cream, clear water, matte black product.\n\nCAMERA: 100mm macro at f/8, everything sharp.\n\nThe label stays crisp and legible. No other text, no splash hitting the bottle, no bubbles, no sparkle effects, no CGI gloss."
+  },
+  {
+    "id": "06b-yuzu-travertine-macro",
+    "number": "06",
+    "option": "B",
+    "groupName": "Product Mockups & Luxury Ads",
+    "name": "Condensation & Louver Light",
+    "badge": "4:5 · 120mm Macro · Chiaroscuro",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "Ice-cold yuzu, wet travertine, louver shadows: a macro you can feel the temperature of.",
+    "nb3Highlight": "4K micro-detail (condensation beads, stone pores) + verbatim two-line label",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "4K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A tactile macro still life for a Japanese craft aperitif, art-directed like an Aesop campaign and lit like a Rimowa product film.\n\nPRODUCTS: a tall fluted glass bottle of pale yuzu liqueur with a plain off-white paper label reading \"KŌYŌ\" and below it \"YUZU BITTER\"; beside it a heavy crystal lowball glass with one hand-carved clear ice cube and a curl of yuzu peel.\n\nSURFACE: wet, porous Roman travertine, its holes holding tiny beads of water.\n\nDETAIL: thousands of microscopic cold condensation beads on the bottle and glass, a few droplets running down, a faint frost bloom at the base of the glass.\n\nLIGHT: chiaroscuro. Hard low sun through architectural louvers casts sharp parallel shadow stripes diagonally across the stone and bottle. Strong backlight through the liquid makes it glow amber-gold and throws warm citrus caustics onto the travertine. Deep shadow everywhere else.\n\nCAMERA: Hasselblad, 120mm macro at f/8, slightly top-down, both products sharp.\n\nThe only text is \"KŌYŌ\" and \"YUZU BITTER\". No fruit pile, no splash, no smoke, no plastic-looking glass."
+  },
+  {
+    "id": "06c-milan-terrace-campaign",
+    "number": "06",
+    "option": "C",
+    "groupName": "Product Mockups & Luxury Ads",
+    "name": "Milanese Terrace Campaign",
+    "badge": "4:5 · Contax 645 · Portra 400",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A $50K golden-hour campaign frame where the exact bottle sits naturally in a model's hand, label readable.",
+    "nb3Highlight": "Product fidelity in-hand (multi-ref lock) + 2160x2700 campaign crop",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "4K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "06-product-bottle-ref.png",
+        "role": "PRODUCT",
+        "label": "Image 1 — KOVA LABS bottle, lock shape + label verbatim"
+      }
+    ],
+    "prompt": "A golden-hour beauty campaign shot on a Milanese terrace, in the visual language of Bottega Veneta and Loewe campaigns.\n\nPRODUCT: Image 1 is the product. Keep the exact KOVA LABS dropper bottle: matte black glass body, black rubber dropper bulb, cream label with \"KOVA LABS\" and \"PEPTIDE SERUM 03\" exactly as printed, same proportions and label layout. The label must stay readable.\n\nSCENE: a sunlit travertine balcony above terracotta rooftops, with the Duomo's spires in warm haze. A model in her early thirties, oversized ivory raw-linen blazer, slicked-back hair with a few sunlit flyaways, natural freckles, minimal makeup. She holds the bottle at chest height between thumb and two fingers, label toward camera, and looks just past the lens with quiet confidence. The bottle is realistically sized, about 10cm tall.\n\nLIGHT: low sun behind her right shoulder gives a warm rim on her hair and blazer edges; soft bounce from the travertine fills her face.\n\nCAMERA: Contax 645, 80mm at f/2.8, Kodak Portra 400: creamy roll-off, fine grain, rooftops in soft bokeh.\n\nReal skin texture, natural hands with five fingers. No other text, no logos, no retouching gloss."
+  },
+  {
+    "id": "07a-red-box-surgery",
+    "number": "07",
+    "option": "A",
+    "groupName": "Precise Image Editing",
+    "name": "3-Red-Box Visual Surgery",
+    "badge": "16:9 · Annotate → Execute",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "Scribble three red boxes on a photo like MS Paint notes, and all three edits land in one pass with the markup gone.",
+    "nb3Highlight": "Annotation-as-instruction edit at native 2752x1536 + BASE_IMAGE lock outside the boxes",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "07a-red-box-annotated.png",
+        "role": "BASE_IMAGE",
+        "label": "Image 1 — base photo with 3 red-box edit notes (execute, then erase markup)"
+      }
+    ],
+    "prompt": "Image 1 is a photograph marked up with three red boxes and red labels, like an art director's notes in MS Paint. Carry out each note inside its box, then remove all of the red markup.\n\n1. Box labeled \"LEATHER JACKET\" (around his sweater): replace the charcoal sweater with a tailored black leather jacket over a plain black crew-neck tee. Real leather grain, natural creases at the elbows and shoulders, same posture and arm positions. His silver watch stays exactly as it is.\n2. Box labeled \"TITANIUM CUP + STEAM\" (around the white mug): replace the mug with a matte titanium espresso cup on a small titanium saucer, with a thin curl of steam rising.\n3. Box labeled \"SHIBUYA NIGHT RAIN\" (around the window): the view becomes Shibuya at midnight in heavy rain: neon signage blurred through rain-streaked glass, wet streets glowing.\n\nRELIGHT TO MATCH: the room is now at night, lit by warm practical lamps, with faint magenta and cyan neon spill from the window on his left cheek, the laptop lid and the desk.\n\nLOCKED: his face, identity, hair, stubble and expression; his hands; the laptop, notebook, desk, shelves and plants. Outside the three boxes, only the lighting may change.\n\nErase 100% of the red rectangles, leader line and labels: no red tint, outline or ghost left behind. Output a clean photograph with the same framing."
+  },
+  {
+    "id": "07b-camera-orbit-relight",
+    "number": "07",
+    "option": "B",
+    "groupName": "Precise Image Editing",
+    "name": "90° Camera Orbit + Midnight Rain",
+    "badge": "16:9 · Re-shoot, Same Man",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "Same man, same sweater, but the camera walks 90 degrees around him and it's suddenly midnight in a storm.",
+    "nb3Highlight": "Viewpoint + relight edit with 100% identity lock; chains via thoughtSignature for follow-up turns",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "07-edit-base-portrait.png",
+        "role": "BASE_IMAGE",
+        "label": "Image 1 — base photo (lock face, sweater, watch, desk props)"
+      }
+    ],
+    "prompt": "Image 1 is the base photograph. Re-shoot the same moment from a new camera position at a new time of day, as if the director moved the camera and waited for nightfall.\n\nCAMERA: orbit 90 degrees to the right around him and drop to desk height, 50mm lens. We now see a clean side profile of him facing the tall industrial windows, with the city skyline filling the background behind him.\n\nTIME: midnight in heavy rain. The windows are streaked with rain; the skyline is lit; wet rooftops reflect red and white lights; a faint blue city glow.\n\nLIGHT: the room is dark. A warm tungsten desk lamp, newly placed on the desk, is the key on the front of his face; cool blue window light rims his profile, nose and beard; soft rain-shadow patterns drift across his face and sweater.\n\nLOCKED: the exact same man (face structure, hair, stubble, expression), the same charcoal sweater, silver watch, white mug, closed laptop and notebook. Only the camera position and the light change.\n\nPhotoreal, fine film grain, natural color. No added people, no text."
+  },
+  {
+    "id": "07c-fence-crowd-removal",
+    "number": "07",
+    "option": "C",
+    "groupName": "Precise Image Editing",
+    "name": "Impossible Occlusion Removal",
+    "badge": "4:5 · Fence + Crowd Wipe",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A chain-link fence across her face and 15 tourists behind her, both gone in one pass with eyelashes rebuilt.",
+    "nb3Highlight": "Two simultaneous removals with detail reconstruction, BASE_IMAGE lock at 4K",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "07c-chainlink-crowd-ref.png",
+        "role": "BASE_IMAGE",
+        "label": "Image 1 — travel portrait shot through a fence, crowded plaza"
+      }
+    ],
+    "prompt": "Image 1 is a travel portrait ruined by two things: a thick chain-link fence in the foreground crossing her face, and a crowd of tourists behind her. Remove both in one pass.\n\n1. FENCE: erase every wire of the diamond chain-link fence across the whole frame. Rebuild what was behind it (eyelashes, irises, skin pores, lips, strands of hair, jacket fabric) to match the surrounding detail, focus and grain exactly. No ghost lines, no smoothing.\n2. CROWD: remove every tourist behind her. Rebuild the plaza: cobblestones continuing in correct perspective, the landmark's stonework, columns and shadows, so the square looks empty in early morning.\n\nLOCKED: her exact face and identity, expression, pose, clothing, the landmark, the light direction, depth of field and color. Same framing.\n\nThe result must look as if the photo was taken without the fence, on an empty morning."
+  },
+  {
+    "id": "08a-glass-splash-smoke-alpha",
+    "number": "08",
+    "option": "A",
+    "groupName": "Background Removal & Alpha Cutouts",
+    "name": "Glass, Splash & Smoke Alpha Test",
+    "badge": "1:1 · Semi-Transparent Torture Test",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "Frosted glass, a frozen amber splash and wisps of smoke: the hardest possible cutout, done cleanly.",
+    "nb3Highlight": "background=TRANSPARENT native alpha (NB 2.1: two-pass #FFFFFF/#000000 difference matte)",
+    "defaultConfig": {
+      "aspectRatio": "1:1",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "TRANSPARENT",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "08-bg-removal-glass-ref.png",
+        "role": "PRODUCT",
+        "label": "Image 1 — frosted perfume bottle, lock shape + liquid color"
+      }
+    ],
+    "prompt": "Image 1 is the product: the sculpted frosted-glass perfume bottle with pale amber liquid. Create an isolated hero asset built to stress-test background removal.\n\nSUBJECT: the same bottle, upright, caught in one frozen moment. A ribbon of golden amber liquid arcs up and over its shoulder from the left and breaks into a crown of fine droplets; a thin curling wisp of white smoke rises from behind the cap and fades out; a few micro-droplets hang in the air around it.\n\nTRANSPARENCY TO PRESERVE: the frosted glass is semi-transparent, the amber liquid shows through it, the splash runs clear-to-amber with bright highlights, and the smoke is soft and see-through at its ends.\n\nBACKGROUND: perfectly flat pure white #FFFFFF. No ground plane, no ground shadow, no contact shadow, no reflection, no gradient, no vignette. Nothing touches the frame edges. Generous margin on all sides.\n\nLIGHT: clean high-key studio, soft key from upper left, a thin rim light on the right edge of the glass so its silhouette reads.\n\nNo text, no label, no stone, no flowers, no props."
+  },
+  {
+    "id": "08b-outfit-knolling",
+    "number": "08",
+    "option": "B",
+    "groupName": "Background Removal & Alpha Cutouts",
+    "name": "Photo-to-Knolling Cutout Sheet",
+    "badge": "1:1 · 90° Flat-Lay · No Body",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "One street-style photo, deconstructed into a perfect flat-lay of every item: shoppable cutouts in one shot.",
+    "nb3Highlight": "background=TRANSPARENT multi-object alpha + item fidelity from a single source photo",
+    "defaultConfig": {
+      "aspectRatio": "1:1",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "TRANSPARENT",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "08b-streetwear-outfit-ref.png",
+        "role": "PRODUCT",
+        "label": "Image 1 — street-style source outfit (extract every item)"
+      }
+    ],
+    "prompt": "Image 1 is a street-style photograph. Deconstruct the outfit: extract every garment and accessory the person is wearing or carrying and lay them out as a knolling flat-lay product sheet. No person, no body, no mannequin.\n\nITEMS (match the exact colors, materials and details in Image 1):\n- the olive technical shell jacket, laid flat, sleeves folded symmetrically;\n- the charcoal tapered trousers, folded once;\n- the matte-black crossbody sling bag, strap neatly coiled;\n- the titanium chronograph watch;\n- the tortoiseshell sunglasses, folded;\n- the chunky cream-and-grey runner sneakers as a pair, one in side profile, one seen from above;\n- the silver rangefinder camera with its strap.\n\nLAYOUT: shot perfectly overhead at 90 degrees. Items aligned to an invisible grid at strict right angles, even spacing, no overlap, generous gutters. Garments at the center, small accessories around them.\n\nBACKGROUND: perfectly flat pure white #FFFFFF. No ground plane, no ground shadow, no contact shadow, no reflection, no gradient, no vignette. Nothing touches the frame edges. Each item is lit by soft, even, shadowless light so it can be cut out cleanly.\n\nPhotoreal fabric, stitching and hardware. No text, no labels, no hangers, no extra items."
+  },
+  {
+    "id": "08c-holo-sticker-prop-pack",
+    "number": "08",
+    "option": "C",
+    "groupName": "Background Removal & Alpha Cutouts",
+    "name": "Holo Sticker & Glass Prop Pack",
+    "badge": "1:1 · 6-Piece Die-Cut Sheet",
+    "recommendedModel": "gemini-nano-banana-2.1",
+    "summary": "Six tactile holographic stickers and glass-and-gold props, spaced for instant cutout onto dark pages.",
+    "nb3Highlight": "background=TRANSPARENT → 6 separable alpha assets in one call",
+    "defaultConfig": {
+      "aspectRatio": "1:1",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "TRANSPARENT",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A 6-piece asset sheet of tactile 3D props, built to be cut out and dropped onto dark-mode landing pages and thumbnails. A clean grid of 3 columns by 2 rows, evenly spaced, zero overlap, each item centered in its cell with generous margin.\n\nTOP ROW: three puffy 3D vinyl stickers with iridescent holographic foil that shifts magenta, cyan and gold, each with a thick crisp white die-cut border with a slightly raised edge:\n1. a chunky cursor arrow;\n2. a rounded speech bubble reading \"SHIP IT\" in bold black sans;\n3. an eight-point starburst.\n\nBOTTOM ROW: three hero props in frosted glass and brushed gold:\n4. a frosted-glass toggle switch with a gold knob in the on position;\n5. a frosted-glass sphere wrapped in a thin brushed-gold orbit ring;\n6. a frosted-glass rounded-square app icon with a small gold spark etched inside.\n\nBACKGROUND: perfectly flat pure white #FFFFFF. No ground plane, no ground shadow, no contact shadow, no reflection, no gradient, no vignette. Nothing touches the frame edges.\n\nLIGHT: soft studio light with crisp specular highlights on the puffy vinyl and foil; the frosted glass softly diffuses light.\n\nThe only text is \"SHIP IT\". No emoji faces, no bananas, no extra items."
+  },
+  {
+    "id": "09a-museum-cutaway-poster",
+    "number": "09",
+    "option": "A",
+    "groupName": "Infographics & Editorial Explainers",
+    "name": "Museum Cutaway Poster",
+    "badge": "4:5 · DK Eyewitness · Archival Paper",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A museum-shop engine cutaway poster: photoreal Inconel, color-coded flows and six clean callouts.",
+    "nb3Highlight": "googleSearch grounding for technical accuracy + 4K poster text fidelity",
+    "defaultConfig": {
+      "aspectRatio": "4:5",
+      "imageSize": "4K",
+      "nb3ImageSize": "2K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": true
+    },
+    "refs": [],
+    "prompt": "A museum-grade educational poster in the tradition of DK Eyewitness books and National Geographic cutaways, printed on heavy matte archival paper #F3EFE7 with a thin double-rule border.\n\nTITLE at top, in a refined condensed serif: \"ANATOMY OF RAPTOR 3\".\n\nHERO: a photoreal full-flow staged-combustion rocket engine standing vertically, center frame. The left half shows the welded Inconel exterior with heat-tinted metal and dense plumbing; the right half is cleanly sliced down the vertical centerline, revealing the turbopumps, the injector plate, an incandescent amber-white combustion chamber, and the regenerative cooling channels running down the bell nozzle.\n\nFLOWS: thin color-coded arrows through the cut half: ice blue for liquid oxygen, emerald for methane, incandescent orange for combustion gas. A small legend: \"LOX\", \"CH4\", \"COMBUSTION\".\n\nCALLOUTS: six crisp hairline leader lines with 90-degree elbows, ending in small-caps labels aligned to the margins: \"OXYGEN TURBOPUMP\", \"METHANE TURBOPUMP\", \"INJECTOR PLATE\", \"COMBUSTION CHAMBER\", \"COOLING CHANNELS\", \"NOZZLE BELL\".\n\nSTAMP bottom-right, a small engraved-style technical seal: \"FULL-FLOW STAGED COMBUSTION\".\n\nSoft even museum lighting, generous margins, precise typography. No other text, no paragraphs, no logos, no space background."
+  },
+  {
+    "id": "09b-nyt-sankey-spread",
+    "number": "09",
+    "option": "B",
+    "groupName": "Infographics & Editorial Explainers",
+    "name": "NYT × Monocle Sankey Spread",
+    "badge": "3:2 · Editorial Data Art",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "Where one AI dollar actually goes: proportional Sankey ribbons plus ink-wash hardware vignettes. Zero PowerPoint.",
+    "nb3Highlight": "task=SVG_LAYERING → editable ribbons + type; exact proportional data rendering",
+    "defaultConfig": {
+      "aspectRatio": "3:2",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "SVG_LAYERING",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "An editorial data spread in the style of the New York Times graphics desk crossed with Monocle magazine, printed on warm uncoated paper #F5F1E8 with hairline 0.75pt dividers.\n\nHEADLINE, top-left, in a high-contrast display serif: \"THE ANATOMY OF ONE AI TOKEN\".\n\nSANKEY: a single source bar on the left labeled \"$1.00 API REVENUE\" splits into four curved ribbons whose widths are exactly proportional to their values, flowing right into four labeled end bars:\n- \"GPU SILICON $0.42\" (burnt terracotta #C84B31)\n- \"POWER & COOLING $0.24\" (oxidized ochre #C48B28)\n- \"NETWORKING & HBM $0.19\" (slate steel blue #2E5266)\n- \"MARGIN & R&D $0.15\" (warm grey)\nRibbons are flat matte color with a subtle paper texture; labels in a clean grotesk.\n\nBELOW: a row of three small ink-and-wash isometric illustrations of hardware, each with one short caption: a GPU board \"700W TDP\", a cooling tower \"4.3 Wh / 1K TOKENS\", an HBM memory stack \"3.35 TB/s HBM3E\".\n\nStrict three-color palette plus black ink. Generous whitespace, precise alignment. No other text, no body paragraphs, no pie charts, no bar charts, no 3D chart effects, no icons."
+  },
+  {
+    "id": "09c-moleskine-sketchnote",
+    "number": "09",
+    "option": "C",
+    "groupName": "Infographics & Editorial Explainers",
+    "name": "Architect's Sketchnote Spread",
+    "badge": "3:2 · Overhead · Micron + Highlighter",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A real-looking hand-drawn notebook spread explaining agent swarms. Feels like a smart friend's notes.",
+    "nb3Highlight": "Hand-lettered text legibility + photoreal paper/ink physics at 4K",
+    "defaultConfig": {
+      "aspectRatio": "3:2",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A 90-degree overhead photograph of an open cream dotted-grid notebook on a dark walnut desk, morning window light falling across the spine crease. A black fineliner pen and a pastel-yellow chisel highlighter lie beside it.\n\nLEFT PAGE, in neat architect's hand lettering with the fineliner:\n- heading \"THE BRAIN\", underlined twice;\n- a hand-drawn box labeled \"ORCHESTRATOR\" with three sketchy arrows branching to three smaller boxes: \"1. PLAN\", \"2. SPAWN AGENTS\", \"3. SHARED MEMORY\";\n- one yellow highlighter swipe over \"ORCHESTRATOR\".\n\nRIGHT PAGE:\n- heading \"THE LOOP\", underlined;\n- a hand-drawn circular loop of four nodes with arrows: \"TOOL CALL\" → \"OBSERVE\" → \"CRITIQUE\" → \"SHIP\";\n- a mint highlighter swipe over \"SHIP\";\n- two pale-yellow sticky notes stuck at slight angles, one reading \"PARALLEL > SERIAL\", the other \"VERIFY\".\n\nAbove the spread, across the top of the left page, a small title: \"HOW AN AI AGENT SWARM WORKS\".\n\nPHYSICAL DETAIL: ink pressure variation, slight bleed into the paper, faint dot grid, page curl near the spine, soft shadow from the sticky notes.\n\nNo other text, no printed fonts, no digital UI, no clip-art."
+  },
+  {
+    "id": "10a-porsche-tunnel-coverage",
+    "number": "10",
+    "option": "A",
+    "groupName": "Multi-Angle Video Storyboards",
+    "name": "3×3 Live-Action Coverage Sheet",
+    "badge": "16:9 · Alexa 65 · Anamorphic",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "Nine kinetic, lens-varied frames of one rain-soaked tunnel chase: a director's shot list ready to animate.",
+    "nb3Highlight": "4K grid → crop 9 keyframes for image-to-video; consistent car + light across frames",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A Hollywood live-action coverage sheet: a 3x3 grid of nine 16:9 film frames separated by razor-thin 2px black gutters, telling one continuous sequence: a midnight chase of a silver Porsche 911 GT3 RS through a rain-soaked city tunnel and out onto a coastal bridge.\n\nLOOK: ARRI Alexa 65, anamorphic lenses, Kodak Vision3 500T. Wet asphalt, sodium and cool white tunnel lights, oval bokeh, horizontal flares, rain streaks. Every frame implies motion: motion blur, spray, tilted horizons where noted.\n\nFRAMES, left to right, top to bottom:\n1. 24mm aerial from an overpass: the car's headlights entering the tunnel mouth in rain.\n2. 35mm low tracking shot at hood height: water spray peeling off the front wheel.\n3. 50mm interior over-the-shoulder: gloved hands on the wheel, tunnel lights strobing across the cabin.\n4. 85mm anamorphic close-up of the driver's eyes through a wet side window.\n5. 100mm macro: fingers flicking the paddle shifter, tachometer needle near the redline.\n6. 35mm rear three-quarter: exhaust backfire flame lighting the wet tunnel wall.\n7. 18mm Dutch angle: the car drifting through a curve, spray fanning out.\n8. 135mm telephoto: the car bursting out of the tunnel exit into mist.\n9. 28mm wide hero: the car crossing a coastal bridge at dawn blue hour, rain easing.\n\nSame car, same driver, same color grade in every frame. No text, no numbers, no frame labels, no watermarks."
+  },
+  {
+    "id": "10b-perfume-tvc-board",
+    "number": "10",
+    "option": "B",
+    "groupName": "Multi-Angle Video Storyboards",
+    "name": "Product Film 2×3 Storyboard",
+    "badge": "16:9 · Phantom 1000fps",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "A $500K perfume commercial pre-visualized in six frames, from droplet impact to basalt packshot.",
+    "nb3Highlight": "4K grid → 6 high-res I2V keyframes with a locked product across beats",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [],
+    "prompt": "A commercial film storyboard: a 2-row by 3-column grid of six 16:9 cinema frames separated by 2px black gutters, for a luxury botanical perfume called NOIR VERT. These are live-action stills shot on a Phantom Flex4K at 1000fps, not drawings.\n\nPRODUCT, identical in every frame: a faceted emerald-smoked glass flacon with a raw volcanic basalt cap. No visible label text.\n\nFRAMES, left to right, top to bottom:\n1. 100mm macro: a single golden droplet hits a still emerald liquid surface and forms a perfect crown.\n2. Slow glide along the emerald glass: caustics rolling across the facets.\n3. 50mm: a ribbon of water and cedar shavings bursting in mid-air around the flacon.\n4. 85mm: a woman's hand lifting the basalt cap, backlit mist curling from the neck.\n5. Blue-hour stone courtyard: the flacon on a ledge, cypress trees and a reflecting pool behind.\n6. 65mm hero packshot: the flacon on a rain-slicked basalt monolith, clean dark space on the right for a title added later.\n\nConsistent grade across all six: deep emerald, black basalt, warm gold accents. No text, no numbers, no frame labels, no logos."
+  },
+  {
+    "id": "10c-cel-anime-treatment",
+    "number": "10",
+    "option": "C",
+    "groupName": "Multi-Angle Video Storyboards",
+    "name": "1988 Cel Anime Treatment Board",
+    "badge": "16:9 · Hand-Painted Cel · 6 Beats",
+    "recommendedModel": "gemini-3-pro-image",
+    "summary": "The live-action courier reborn as late-80s hand-painted cel anime, held on-model across a six-beat light arc.",
+    "nb3Highlight": "Character lock from a photo ref into a new medium; 4K grid → 6 keyframes",
+    "defaultConfig": {
+      "aspectRatio": "16:9",
+      "imageSize": "4K",
+      "nb3ImageSize": "4K",
+      "background": "OPAQUE",
+      "task": "",
+      "thinkingLevel": "HIGH",
+      "googleSearch": false
+    },
+    "refs": [
+      {
+        "file": "10-storyboard-hero-ref.png",
+        "role": "IDENTITY",
+        "label": "Image 1 — courier character (lock face, hair, jacket, aluminum briefcase)"
+      }
+    ],
+    "prompt": "A director's treatment board for an animated short, in the style of late-1980s theatrical hand-painted cel animation: hand-inked linework, flat cel shading with painted highlights, gouache backgrounds, 35mm film grain, soft halation on lights.\n\nCHARACTER: Image 1 is the character reference. Redraw this courier on-model in every frame: her face, shoulder-length black hair, olive field jacket over a dark hoodie, and the aluminum briefcase she carries. Add a small bandage across the bridge of her nose.\n\nGRID: 2 rows by 3 columns of 2.39:1 cinemascope frames separated by thin black gutters. One story: \"Last Train to Shibuya\", told in light.\n1. Deep indigo blue hour: she stands on a rain-soaked rooftop, the city glittering below.\n2. Close on the briefcase cracking open, an emerald-cyan glow lighting her face from below.\n3. Crimson neon alley: she sprints through puddles, pursuers' silhouettes behind.\n4. Extreme close-up of her wet eye reflecting a passing train's lights.\n5. Blinding white-amber light: she leaps from a rooftop toward a passing maglev train.\n6. Warm golden sunrise over Tokyo Bay: she sits on the train roof, briefcase on her lap, breathing.\n\nSame character design and costume in all six. No text, no numbers, no speech bubbles, no frame labels."
+  }
+]

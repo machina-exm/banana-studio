@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NB 3 Playground · Banana Studio</title>
+  <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/demos/demos.css" />
+  <script type="module" src="/demos/demos.js"></script>
+</head>
+<body>
+<div class="shell" id="shell">
+
+  <!-- ═══ TOP BAR ═══════════════════════════════════════════════════════ -->
+  <header class="bar">
+    <div style="display:flex;align-items:center;gap:0.5rem">
+      <a class="bar__back" href="/canvas/" aria-label="Canvas and Node Workflows">
+        <span class="bar__arrow" aria-hidden="true">←</span>
+        <svg class="bar__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M5 15.5c5.5 3.6 12.6.3 14.2-8.2"/><path d="M19.2 7.3l.9-2.3"/>
+        </svg>
+        <span>Banana <b>Studio</b></span>
+      </a>
+      <a class="btn btn--ghost" href="/atelier/" style="text-decoration:none">Atelier ↗</a>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Nano Banana 3 demos">
+      <span class="tabs__ink" aria-hidden="true"></span>
+      <button class="tab" role="tab" data-tab="sprite" aria-selected="false"><span class="tab__n">01</span>Sprite Game</button>
+      <button class="tab" role="tab" data-tab="relight" aria-selected="false"><span class="tab__n">02</span>3D Relighter</button>
+      <button class="tab" role="tab" data-tab="layers" aria-selected="false"><span class="tab__n">03</span>Layer Isolation</button>
+      <button class="tab" role="tab" data-tab="parallax" aria-selected="false"><span class="tab__n">04</span>2.5D Parallax</button>
+    </nav>
+
+    <div class="bar__right">
+      <span class="fps cam-hide" id="fps" aria-hidden="true">-- FPS</span>
+      <button class="btn btn--ghost" id="btn-camera" aria-pressed="false">
+        <svg class="i"><use href="/icons.svg#i-video"/></svg>4K Camera Mode<kbd>C</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══ STAGE ═════════════════════════════════════════════════════════ -->
+  <main class="stage" id="stage">
+
+    <!-- ── 01 · SPRITE GAME ─────────────────────────────────────────── -->
+    <section class="demo demo--sprite" data-demo="sprite" aria-label="Sprite game">
+      <canvas class="game__canvas" id="game-canvas"></canvas>
+
+      <div class="hud hud--score glass">
+        <div class="hud__label">Score</div>
+        <div class="hud__score" id="hud-score">000000</div>
+        <div class="hud__row">
+          <div class="hud__cell"><span class="hud__label">Combo</span><b id="hud-combo">×1</b></div>
+          <div class="hud__cell"><span class="hud__label">Dist</span><b id="hud-dist">0 m</b></div>
+          <div class="hud__cell"><span class="hud__label">Speed</span><b id="hud-speed">0 km/h</b></div>
+          <div class="hud__cell"><span class="hud__label">Kills</span><b id="hud-kills">0</b></div>
+          <div class="hud__cell"><span class="hud__label">Best</span><b id="hud-best">0</b></div>
+        </div>
+        <div class="hud__combo"><i id="hud-combo-bar"></i></div>
+        <div class="hud__power" id="hud-power" data-on="false">
+          <div class="hud__power-head"><span class="hud__power-tag">Overclock</span><span>Shield · 2× score · fast slash</span><b id="hud-power-t">8.0s</b></div>
+          <div class="hud__power-bar"><i id="hud-power-bar"></i></div>
+        </div>
+      </div>
+
+      <div class="pilot glass" id="pilot" data-mode="auto">
+        <span class="pilot__dot"></span>
+        <span class="pilot__auto">Auto-Pilot · press <kbd>←</kbd><kbd>→</kbd> to take control</span>
+        <span class="pilot__manual">Machina is driving · <kbd>R</kbd> for Auto-Pilot</span>
+      </div>
+
+      <div class="bossbar glass" id="bossbar" data-on="false" aria-hidden="true">
+        <div class="bossbar__head"><span class="bossbar__tag">Boss</span><b>Shogun War-Drone</b><span class="bossbar__hp" id="bossbar-hp">16 / 16</span></div>
+        <div class="bossbar__track"><i class="bossbar__lag" id="bossbar-lag"></i><i class="bossbar__fill" id="bossbar-fill"></i></div>
+      </div>
+
+      <div class="banner" id="game-banner" aria-live="polite"><small id="game-banner-k"></small><b id="game-banner-t"></b></div>
+
+      <div class="dock dock--game glass">
+        <div class="seg seg--biome" id="g-biomes" role="radiogroup" aria-label="Biome">
+          <button data-biome="0" aria-checked="true"><i style="--a:#5CE1E6;--b:#EFFE4B"></i>Neo-Tokyo</button>
+          <button data-biome="1" aria-checked="false"><i style="--a:#FF8A3D;--b:#FF4FD8"></i>Cyber-Kyoto</button>
+          <button data-biome="2" aria-checked="false"><i style="--a:#5CE1E6;--b:#8A7DFF"></i>Orbital Rail</button>
+        </div>
+        <button class="btn" id="g-autobiome" aria-pressed="true" title="Shift biome every 600 m · N for next biome">Auto 600 m<kbd>N</kbd></button>
+        <button class="btn btn--boss" id="g-boss">Boss<kbd>B</kbd></button>
+        <span class="dock__sep"></span>
+        <button class="btn" id="g-auto" aria-pressed="true">Auto-Pilot<kbd>R</kbd></button>
+        <button class="btn" id="g-pause" aria-pressed="false">Pause<kbd>P</kbd></button>
+        <button class="btn" id="g-boxes" aria-pressed="false">Hitboxes<kbd>H</kbd></button>
+        <button class="btn btn--ghost" id="g-restart">Restart</button>
+        <span class="dock__sep"></span>
+        <span class="dock__hint"><kbd>Z</kbd> slash · <kbd>⇧</kbd> dash · <kbd>Space</kbd> ×2</span>
+        <button class="btn" id="g-inspector" aria-pressed="true">Inspector<kbd>I</kbd></button>
+      </div>
+
+      <aside class="inspector glass" id="inspector" data-open="true" aria-label="Sprite and atlas inspector">
+        <header class="inspector__head">
+          <div>
+            <div class="eyebrow">NB 3 raw · 13 sheets</div>
+            <h2>Sprite &amp; Atlas Inspector</h2>
+          </div>
+          <code class="chip chip--banana">background: "TRANSPARENT"</code>
+        </header>
+
+        <div class="insp-pills" id="insp-pills" role="radiogroup" aria-label="Sprite sheet"></div>
+
+        <div class="insp-block">
+          <div class="insp-block__meta"><span id="insp-sheet-name">game_hero_run.png</span><span id="insp-sheet-meta">4 frames · RGBA</span></div>
+          <div class="sheet checker" id="insp-sheet-wrap"><canvas id="insp-sheet"></canvas></div>
+          <div class="frames" id="insp-frames"></div>
+        </div>
+
+        <div class="insp-block">
+          <div class="insp-block__meta"><span>Single sprites · 1:1 RGBA</span><span>alpha-trimmed</span></div>
+          <div class="sprites" id="insp-sprites"></div>
+        </div>
+
+        <div class="insp-block insp-block--grow">
+          <div class="insp-block__meta"><span>atlas.json</span><span id="insp-atlas-meta">—</span></div>
+          <pre class="json" id="insp-json"></pre>
+        </div>
+
+        <div class="insp-actions">
+          <button class="btn btn--primary" id="insp-export"><svg class="i"><use href="/icons.svg#i-download"/></svg>Export PNG Atlas</button>
+          <button class="btn" id="insp-copy"><svg class="i"><use href="/icons.svg#i-copy"/></svg>Copy JSON Atlas</button>
+        </div>
+      </aside>
+
+      <div class="credit">Inspired by @fofrAI · @Angaisb_</div>
+    </section>
+
+    <!-- ── 02 · 3D RELIGHTER ────────────────────────────────────────── -->
+    <section class="demo demo--relight" data-demo="relight" aria-label="3D relighter">
+      <canvas class="relight__canvas" id="relight-canvas"></canvas>
+
+      <aside class="recipe glass" aria-label="Source images">
+        <div class="eyebrow">3 NB 3 images → 1 live 3D scene</div>
+        <button class="recipe__item" data-mode="4"><img alt="" data-asset="relight_albedo"/><span>Albedo<em>RGB</em></span></button>
+        <span class="recipe__op">+</span>
+        <button class="recipe__item" data-mode="2"><img alt="" data-asset="relight_depth"/><span>NB 3 Depth Map<em>L · 16:9</em></span></button>
+        <span class="recipe__op">+</span>
+        <button class="recipe__item" data-mode="3"><img alt="" data-asset="relight_normal"/><span>NB 3 Normal Map<em>XYZ · tangent</em></span></button>
+        <span class="recipe__op">=</span>
+        <button class="recipe__item recipe__item--out" data-mode="0"><span class="recipe__live">Relightable 3D<em>240 × 135 mesh · WebGL2</em></span></button>
+      </aside>
+
+      <div class="relight-hint glass" id="relight-hint">Drag to orbit · move to light · double-click to reset</div>
+
+      <div class="dock dock--relight glass">
+        <div class="dock__row">
+          <div class="seg" id="r-modes" role="radiogroup" aria-label="View mode">
+            <button data-mode="0" aria-checked="true">Lit 3D Mesh</button>
+            <button data-mode="1" aria-checked="false">Point Cloud</button>
+            <button data-mode="2" aria-checked="false">Depth Map</button>
+            <button data-mode="3" aria-checked="false">Normal Map</button>
+            <button data-mode="4" aria-checked="false">Raw Albedo</button>
+          </div>
+          <span class="dock__sep"></span>
+          <div class="presets" id="r-presets" role="radiogroup" aria-label="Light preset">
+            <button data-preset="golden" aria-checked="true"><i style="--a:#FFB45A;--b:#FF7A3D"></i>Golden Hour</button>
+            <button data-preset="cyber" aria-checked="false"><i style="--a:#22E5FF;--b:#FF2BD6"></i>Cyber Dual Rim</button>
+            <button data-preset="museum" aria-checked="false"><i style="--a:#FFE2B8;--b:#FFF6E6"></i>Museum Warm</button>
+            <button data-preset="banana" aria-checked="false"><i style="--a:#EFFE4B;--b:#D6E43C"></i>Neon Banana</button>
+          </div>
+        </div>
+        <div class="dock__row">
+          <label class="slider"><span>3D Depth Extrusion</span><input type="range" id="r-extrude" min="0" max="1.4" step="0.01" value="0.6"/><output></output></label>
+          <label class="slider"><span>Light Intensity</span><input type="range" id="r-intensity" min="0" max="3" step="0.01" value="1.4"/><output></output></label>
+          <label class="slider"><span>Specular Gloss</span><input type="range" id="r-gloss" min="0" max="1" step="0.01" value="0.55"/><output></output></label>
+          <label class="slider"><span>Ambient Fill</span><input type="range" id="r-ambient" min="0" max="1" step="0.01" value="0.22"/><output></output></label>
+          <span class="dock__sep"></span>
+          <button class="btn" id="r-orbit" aria-pressed="true">Auto-Orbit<kbd>O</kbd></button>
+          <button class="btn" id="r-light" aria-pressed="false">Orbiting Light<kbd>L</kbd></button>
+          <button class="btn" id="r-pop">Replay Pop<kbd>↵</kbd></button>
+        </div>
+      </div>
+
+      <div class="fallback" id="relight-fallback" hidden>
+        <h3>WebGL2 is unavailable in this browser</h3>
+        <p>The relighter needs WebGL2. The three NB 3 source images are still shown on the left.</p>
+      </div>
+
+      <div class="credit">Inspired by @xikhar</div>
+    </section>
+
+    <!-- ── 03 · LAYER ISOLATION ─────────────────────────────────────── -->
+    <section class="demo demo--layers" data-demo="layers" aria-label="Layer isolation">
+      <div class="iso">
+        <div class="iso__stage" id="iso-stage" data-kind="raster">
+          <div class="seg seg--float seg--scenes" id="iso-scenes" role="radiogroup" aria-label="Decomposition demo">
+            <button data-scene="kyoto" aria-checked="true">Kyoto Shrine<em>6</em></button>
+            <button data-scene="milan" aria-checked="false">Milan Desk<em>6</em></button>
+            <button data-scene="tokyo" aria-checked="false">Tokyo Alley<em>5</em></button>
+            <button data-scene="leica" aria-checked="false">Leica Ad<em>3</em></button>
+            <button data-scene="svg" aria-checked="false">Hybrid SVG<em>6</em></button>
+          </div>
+
+          <div class="iso__board" id="iso-board" data-kind="raster">
+            <div class="iso__stack" id="iso-stack"></div>
+            <div class="iso__grade" id="iso-grade"></div>
+            <img class="iso__original" id="iso-original" alt=""/>
+            <div class="iso__original-tag" id="iso-original-tag">Original · 1 flat JPG</div>
+            <div class="iso__svg" id="iso-svg"></div>
+            <input class="svg-edit" id="iso-svg-edit" type="text" spellcheck="false" autocomplete="off" aria-label="Edit SVG text" hidden/>
+            <div class="iso__busy" id="iso-busy" hidden>Loading</div>
+          </div>
+
+          <div class="dock dock--iso glass" id="iso-dock">
+            <div class="relight-scrub" id="iso-scrub">
+              <div class="relight-scrub__head">
+                <span class="eyebrow">Relight</span>
+                <b id="iso-phase">Daylight</b>
+                <span class="relight-scrub__time" id="iso-time">10:00</span>
+              </div>
+              <input type="range" id="iso-relight" min="0" max="1" step="0.001" value="0" aria-label="Relight"/>
+              <div class="relight-scrub__ticks" id="iso-ticks"><span>Daylight</span><span>Golden Hour</span><span>NB 3 Midnight</span></div>
+            </div>
+            <div class="iso-note" id="iso-note" hidden></div>
+            <span class="dock__sep"></span>
+            <button class="btn" id="iso-explode" aria-pressed="false">Explode 3D<kbd>E</kbd></button>
+            <button class="btn" id="iso-scatter" aria-pressed="false">Scatter<kbd>S</kbd></button>
+            <button class="btn" id="iso-checker" aria-pressed="false">Alpha<kbd>A</kbd></button>
+            <button class="btn" id="iso-compare">Hold: Original<kbd>Space</kbd></button>
+            <button class="btn btn--ghost" id="iso-reset">Reset Positions</button>
+          </div>
+
+          <div class="dock dock--svg glass" id="iso-svg-dock">
+            <div class="seg" id="iso-svgs" role="radiogroup" aria-label="NB 3 SVG file"></div>
+            <span class="dock__sep"></span>
+            <button class="btn btn--primary" id="svg-download"><svg class="i"><use href="/icons.svg#i-download"/></svg>Download Edited SVG</button>
+            <button class="btn btn--ghost" id="svg-reset">Reset Edits</button>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Layers">
+          <header class="panel__head">
+            <div>
+              <div class="eyebrow" id="iso-panel-eyebrow">NB 3 isolated layers</div>
+              <h2 id="iso-panel-title">Layers</h2>
+            </div>
+            <span class="chip" id="iso-panel-chip">6 layers</span>
+          </header>
+          <ol class="layers" id="iso-layers"></ol>
+          <div class="texts" id="iso-texts" hidden>
+            <div class="eyebrow">Live &lt;text&gt; nodes · type to rewrite</div>
+            <div class="texts__list" id="iso-text-list"></div>
+          </div>
+          <p class="panel__foot" id="iso-panel-foot">Drag a layer on the canvas.</p>
+        </aside>
+      </div>
+      <div class="credit">Inspired by @koraykv · @TheMattBerman</div>
+    </section>
+
+    <!-- ── 04 · 2.5D PARALLAX ───────────────────────────────────────── -->
+    <section class="demo demo--parallax" data-demo="parallax" aria-label="2.5D parallax website">
+      <div class="para" id="para-scroller">
+        <div class="para__track">
+          <div class="para__sticky" id="para-sticky">
+            <div class="para__scene" id="para-scene">
+              <div class="para__layer" data-z="far">
+                <img alt="" data-asset="para_z_scene"/>
+                <span class="xtag"><b>Z-FAR</b> Opaque JPG · NB 3</span>
+              </div>
+              <div class="para__layer para__type" data-z="type">
+                <div class="para__title">
+                  <span class="para__kicker">A study in depth —</span>
+                  <h2>MOUNT FUJI</h2>
+                  <span class="para__sub">3,776M · 35.3606° N · 138.7274° E</span>
+                </div>
+                <span class="xtag"><b>TYPOGRAPHY</b> Live HTML</span>
+              </div>
+              <div class="para__layer" data-z="mid">
+                <img alt="" data-asset="para_z_mid"/>
+                <span class="xtag"><b>Z-MID</b> NB 3 RGBA PNG</span>
+              </div>
+              <div class="para__layer" data-z="near">
+                <img alt="" data-asset="para_z_near"/>
+                <span class="xtag"><b>Z-NEAR</b> NB 3 RGBA PNG</span>
+              </div>
+            </div>
+            <div class="para__vignette"></div>
+
+            <div class="para__chapters" id="para-chapters">
+              <article class="chapter" data-at="0.12"><span>01 · Z-FAR</span><h3>One opaque photograph.</h3><p>The sky, Fuji and the pavilion are a single NB 3 render. The camera pushes into it.</p></article>
+              <article class="chapter" data-at="0.36"><span>02 · Typography</span><h3>Live text, sandwiched.</h3><p>The headline is real HTML, placed between the far plate and the transparent foreground.</p></article>
+              <article class="chapter" data-at="0.6"><span>03 · Z-MID</span><h3>A transparent ridge.</h3><p>The ridge and black pine are an NB 3 RGBA cut. They move faster, so they feel closer.</p></article>
+              <article class="chapter" data-at="0.84"><span>04 · Z-NEAR</span><h3>Eaves in your face.</h3><p>Charred cedar and maple leaves, also RGBA. The fastest layer frames the shot, then leaves it.</p></article>
+            </div>
+
+            <div class="para__rail" aria-hidden="true">
+              <span class="para__alt" id="para-alt">ALT 0 M</span>
+              <div class="para__bar"><i id="para-bar"></i></div>
+            </div>
+
+            <div class="para__hint" id="para-hint">Scroll <span>↓</span></div>
+
+            <div class="dock dock--para glass">
+              <button class="btn btn--primary" id="para-glide" aria-pressed="false">Auto-Glide Cinema Scroll<kbd>G</kbd></button>
+              <button class="btn" id="para-xray" aria-pressed="false">X-Ray Layer Breakdown<kbd>X</kbd></button>
+              <button class="btn btn--ghost" id="para-top">Back to top</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="credit">Inspired by @genevieve__h · nano-banana-parallax</div>
+    </section>
+
+    <div class="loader" id="loader" hidden>
+      <div class="loader__label" id="loader-label">Loading NB 3 assets</div>
+      <div class="loader__bar"><i id="loader-bar"></i></div>
+    </div>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+</body>
+</html>

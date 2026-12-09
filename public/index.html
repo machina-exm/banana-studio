@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Banana Studio</title>
+  <link rel="preload" href="/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/JetBrainsMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="module" src="/app.ts"></script>
+</head>
+<body>
+<div class="app" id="app" data-mode="inspect" data-left="open" data-right="open">
+
+  <!-- ═══ LEFT RAIL: COMPOSE ═══ -->
+  <aside class="rail rail--left" id="rail-left" aria-label="Compose">
+    <div class="rail__inner">
+      <header class="pane-head">
+        <div class="brand">
+          <svg class="brand__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M5 15.5c5.5 3.6 12.6.3 14.2-8.2"/><path d="M19.2 7.3l.9-2.3"/>
+          </svg>
+          <span class="brand__name">Banana <b>Studio</b></span>
+        </div>
+        <span class="pane-head__spacer"></span>
+        <a class="btn btn--ghost btn--sm" href="/canvas/" style="text-decoration:none;color:var(--ink-1);font-weight:600" data-tip="Infinite Spatial Canvas & Interactive Node Graph Visualizer" data-tip-pos="below">Canvas ↗</a>
+        <a class="btn btn--ghost btn--sm" href="/atelier/" style="text-decoration:none;color:var(--ink-1);font-weight:600" data-tip="ATELIER · 4K 2.5D Parallax Product Website" data-tip-pos="below">Atelier ↗</a>
+        <a class="btn btn--ghost btn--sm" href="/demos/" style="text-decoration:none;color:var(--banana);font-weight:600" data-tip="4 Interactive NB 3 Demos (Game · 3D · Layers · Parallax)" data-tip-pos="below">Demos ↗</a>
+        <button class="btn btn--ghost btn--sm btn--icon" id="btn-camera" data-tip="Camera mode · ⇧C" data-tip-pos="below" aria-pressed="false" aria-label="Toggle camera mode">
+          <svg class="i i--sm"><use href="/icons.svg#i-video"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--sm btn--icon" id="btn-keys" data-tip="Shortcuts · ?" data-tip-pos="below" aria-label="Keyboard shortcuts">
+          <svg class="i i--sm"><use href="/icons.svg#i-keyboard"/></svg>
+        </button>
+        <span class="dot" id="key-dot" data-state="ok" data-tip="Checking key…" data-tip-pos="below"></span>
+      </header>
+
+      <div class="rail__body" id="left-body">
+        <section class="section">
+          <div class="section__body">
+            <!-- Model Picker -->
+            <div class="field" id="model-field">
+              <div class="field__label"><span class="caps">Model</span></div>
+              <div style="position:relative">
+                <button class="model-picker" id="model-picker" type="button" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="badge" id="model-badge" data-model="nb21">NB 2.1</span>
+                  <span class="model-picker__id" id="model-id">gemini-nano-banana-2.1</span>
+                  <svg class="i i--sm"><use href="/icons.svg#i-chevron-down"/></svg>
+                </button>
+                <div class="menu" id="model-menu" role="listbox" hidden></div>
+              </div>
+              <input class="input input--mono input--sm" id="custom-model-input" placeholder="e.g. gemini-nano-banana-3" hidden />
+            </div>
+
+            <!-- Use Case Preset Trigger -->
+            <div class="field">
+              <div class="field__label"><span class="caps">Use case</span></div>
+              <button class="preset-trigger" id="preset-trigger" type="button">
+                <span class="preset-trigger__num" id="preset-num">—</span>
+                <span class="preset-trigger__name" id="preset-name">Choose a use case</span>
+                <svg class="i i--sm"><use href="/icons.svg#i-chevron-right"/></svg>
+              </button>
+            </div>
+
+            <!-- Multi-Turn Chain Continuation Chip -->
+            <div class="chain-chip" id="chain-chip" hidden>
+              <svg class="i i--sm"><use href="/icons.svg#i-corner-down-right"/></svg>
+              <span class="chain-chip__text" id="chain-chip-text"></span>
+              <button class="btn btn--ghost btn--sm btn--icon" id="chain-detach" type="button" aria-label="Detach chain">
+                <svg class="i i--sm"><use href="/icons.svg#i-x"/></svg>
+              </button>
+            </div>
+
+            <!-- Prompt Composer -->
+            <div class="composer">
+              <textarea class="composer__input" id="prompt-input" placeholder="Describe the image…  (/ to focus, Tab jumps [brackets])"></textarea>
+              <div class="composer__foot">
+                <span id="prompt-stats">0 chars · 0 refs</span>
+                <span class="spacer"></span>
+                <span class="kbd">⌘</span><span class="kbd">↵</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- References -->
+        <details class="section" open>
+          <summary class="section__head">
+            <span class="caps">References</span>
+            <span class="section__count" id="refs-count">0/14</span>
+            <svg class="i i--sm section__chev"><use href="/icons.svg#i-chevron-down"/></svg>
+          </summary>
+          <div class="section__body">
+            <div class="refs" id="refs-grid"></div>
+            <input type="file" id="ref-file-input" accept="image/*" multiple hidden />
+            <button class="dropzone" id="ref-dropzone" type="button">
+              <svg class="i"><use href="/icons.svg#i-image-plus"/></svg>
+              <span>Drop, paste <span class="kbd">⌘V</span>, or drag from filmstrip</span>
+            </button>
+          </div>
+        </details>
+
+        <!-- Output Config -->
+        <details class="section" open>
+          <summary class="section__head">
+            <span class="caps">Output</span>
+            <svg class="i i--sm section__chev"><use href="/icons.svg#i-chevron-down"/></svg>
+          </summary>
+          <div class="section__body" id="output-config"></div>
+        </details>
+      </div>
+
+      <!-- Preset Slide-Over Drawer -->
+      <div class="drawer" id="preset-drawer" aria-hidden="true" aria-label="Use cases">
+        <div class="drawer__head">
+          <span class="caps">10 Production Use Cases</span>
+          <button class="btn btn--ghost btn--sm btn--icon" id="preset-close" type="button" aria-label="Close presets">
+            <svg class="i i--sm"><use href="/icons.svg#i-x"/></svg>
+          </button>
+        </div>
+        <div class="drawer__body" id="preset-list" role="listbox"></div>
+      </div>
+
+      <!-- Sticky Generate Bar -->
+      <footer class="genbar">
+        <div class="genbar__est" id="genbar-est">
+          <span>≈ <b>—</b></span>
+          <span>HIGH</span>
+        </div>
+        <div class="genbar__row">
+          <button class="btn btn--primary" id="btn-generate" type="button">
+            <svg class="i"><use href="/icons.svg#i-sparkles"/></svg>
+            <span id="btn-generate-label">Generate</span>
+            <span class="kbd">⌘</span><span class="kbd">↵</span>
+          </button>
+          <button class="btn btn--race" id="btn-race" type="button" data-tip="A/B race NB 2.1 vs NB 3 · ⌥⌘↵">A|B</button>
+        </div>
+      </footer>
+    </div>
+    <div class="dropveil" id="dropveil" hidden>Drop reference images</div>
+  </aside>
+
+  <!-- ═══ CENTER STAGE: INFINITE CANVAS ═══ -->
+  <main class="stage" id="stage" data-tool="move" aria-label="Canvas">
+    <div class="viewport" id="viewport"></div>
+
+    <!-- Top HUD -->
+    <div class="hud hud--top">
+      <div class="hud__slot" id="hud-left"></div>
+      <nav class="modebar glass hud__center" id="modebar" role="tablist" aria-label="Mode">
+        <button role="tab" data-mode="inspect" aria-selected="true" type="button">
+          <svg class="i"><use href="/icons.svg#i-scan-search"/></svg>
+          <span class="modebar__label">Inspect</span><span class="kbd">1</span>
+        </button>
+        <button role="tab" data-mode="mask" aria-selected="false" type="button">
+          <svg class="i"><use href="/icons.svg#i-brush"/></svg>
+          <span class="modebar__label">Mask</span><span class="kbd">2</span>
+        </button>
+        <button role="tab" data-mode="layers" aria-selected="false" type="button">
+          <svg class="i"><use href="/icons.svg#i-layers"/></svg>
+          <span class="modebar__label">Layers</span><span class="kbd">3</span>
+        </button>
+        <button role="tab" data-mode="compare" aria-selected="false" type="button">
+          <svg class="i"><use href="/icons.svg#i-split"/></svg>
+          <span class="modebar__label">Compare</span><span class="kbd">4</span>
+        </button>
+      </nav>
+      <div class="hud__slot hud__slot--end" id="hud-right"></div>
+    </div>
+
+    <!-- Bottom Floating Dock -->
+    <div class="hud hud--bottom">
+      <div class="dock glass" id="stage-dock" role="toolbar"></div>
+    </div>
+
+    <!-- Brush Cursor & Loupe (Stage Space) -->
+    <div class="brush-cursor" id="brush-cursor" hidden></div>
+    <div class="loupe" id="loupe" hidden>
+      <canvas width="160" height="160" id="loupe-canvas"></canvas>
+      <div class="loupe__readout" id="loupe-readout"></div>
+    </div>
+
+    <!-- Camera Mode Keystroke HUD -->
+    <div class="keyhud glass" id="keyhud" hidden></div>
+
+    <!-- Toasts -->
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <section class="gallery" id="gallery-overlay" hidden aria-label="All Generations Gallery">
+      <div class="gallery__head">
+        <span class="gallery__title" id="gallery-title">All Generations</span>
+        <input class="gallery__search" id="gallery-search" type="search" placeholder="Search prompts, menus, websites, food…" autocomplete="off">
+        <div class="gallery__filters" id="gallery-filters"></div>
+        <button class="btn btn--ghost btn--sm" id="gallery-close" type="button">Close<span class="kbd">G</span></button>
+      </div>
+      <div class="gallery__grid" id="gallery-grid"></div>
+    </section>
+  </main>
+
+  <!-- ═══ BOTTOM FILMSTRIP & CHAIN DRAWER ═══ -->
+  <footer class="film" id="filmstrip" aria-label="History">
+    <div class="film__meta">
+      <span class="film__count" id="film-count">0</span>
+      <span class="caps">Generations</span>
+    </div>
+    <div class="film__track" id="film-track" role="listbox" aria-orientation="horizontal"></div>
+    <div class="film__end">
+      <button class="btn btn--ghost btn--sm btn--icon" id="film-prev" type="button" title="Scroll left">◀</button>
+      <button class="btn btn--ghost btn--sm btn--icon" id="film-next" type="button" title="Scroll right">▶</button>
+      <button class="btn btn--ghost btn--sm" id="btn-gallery" type="button" aria-pressed="false">
+        Grid<span class="kbd">G</span>
+      </button>
+      <button class="btn btn--ghost btn--sm" id="btn-chain" type="button" aria-pressed="false">
+        <svg class="i i--sm"><use href="/icons.svg#i-git-branch"/></svg>
+        Chain<span class="kbd">J</span>
+      </button>
+    </div>
+    <section class="chain" id="chain-drawer" aria-hidden="true" aria-label="Chain">
+      <div class="drawer__head">
+        <span class="caps" id="chain-title">Multi-Turn Chain</span>
+        <button class="btn btn--ghost btn--sm btn--icon" id="chain-close" type="button" aria-label="Close chain">
+          <svg class="i i--sm"><use href="/icons.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="chain__body" id="chain-body"></div>
+    </section>
+  </footer>
+
+  <!-- ═══ RIGHT RAIL: CONTEXTUAL INSPECTOR ═══ -->
+  <aside class="rail rail--right" id="rail-right" aria-label="Inspector">
+    <div class="rail__inner">
+      <header class="pane-head">
+        <span class="pane-head__title" id="inspector-title">Inspect</span>
+      </header>
+      <div class="rail__body" id="inspector-body">
+        <div data-for="inspect" id="insp-inspect"></div>
+        <div data-for="mask" id="insp-mask"></div>
+        <div data-for="layers" id="insp-layers"></div>
+        <div data-for="compare" id="insp-compare"></div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<!-- Shortcut Sheet Modal -->
+<div class="scrim" id="sheet-scrim" hidden>
+  <div class="sheet" role="dialog" aria-label="Keyboard shortcuts" id="sheet-dialog"></div>
+</div>
+</body>
+</html>

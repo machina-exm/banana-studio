@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700');@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600');.label-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        fill: #12141A;
+        letter-spacing: 0.04em;
+      }
+      .label-index {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        fill: #12141A;
+        letter-spacing: 0.12em;
+      }
+      .iso-stroke {
+        stroke: #12141A;
+        stroke-width: 2;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+    </style>
+  </defs>
+
+  
+  <g id="layer-background">
+    <rect x="0" y="0" width="1920" height="1080" fill="#F6F3EC" />
+
+    
+    <g stroke="#12141A" stroke-width="2" stroke-linecap="square" opacity="0.35">
+      <line x1="64" y1="52" x2="64" y2="76" />
+      <line x1="52" y1="64" x2="76" y2="64" />
+
+      <line x1="1856" y1="52" x2="1856" y2="76" />
+      <line x1="1844" y1="64" x2="1868" y2="64" />
+
+      <line x1="64" y1="1004" x2="64" y2="1028" />
+      <line x1="52" y1="1016" x2="76" y2="1016" />
+
+      <line x1="1856" y1="1004" x2="1856" y2="1028" />
+      <line x1="1844" y1="1016" x2="1868" y2="1016" />
+    </g>
+  </g>
+
+  
+  <g id="layer-connectors">
+    
+    <polyline points="445,437 445,300 830,300 830,415" fill="none" stroke="#12141A" stroke-width="2" stroke-linejoin="miter" />
+    <polygon points="830,425 822,411 838,411" fill="#12141A" />
+    <rect x="631" y="294" width="12" height="12" fill="#F6F3EC" stroke="#12141A" stroke-width="2" />
+
+    
+    <polyline points="445,565 445,690 830,690 830,587" fill="none" stroke="#12141A" stroke-width="2" stroke-linejoin="miter" />
+    <polygon points="830,577 822,591 838,591" fill="#12141A" />
+    <rect x="631" y="684" width="12" height="12" fill="#F6F3EC" stroke="#12141A" stroke-width="2" />
+
+    
+    <polyline points="1090,425 1090,300 1475,300 1475,427" fill="none" stroke="#12141A" stroke-width="2" stroke-linejoin="miter" />
+    <polygon points="1475,437 1467,423 1483,423" fill="#12141A" />
+    <rect x="1276" y="294" width="12" height="12" fill="#F6F3EC" stroke="#12141A" stroke-width="2" />
+
+    
+    <polyline points="1090,577 1090,690 1475,690 1475,575" fill="none" stroke="#12141A" stroke-width="2" stroke-linejoin="miter" />
+    <polygon points="1475,565 1467,579 1483,579" fill="#12141A" />
+    <rect x="1276" y="684" width="12" height="12" fill="#F6F3EC" stroke="#12141A" stroke-width="2" />
+  </g>
+
+  
+  <g id="layer-card-prompt">
+    
+    <polygon points="130,490 340,595 340,617 130,512" fill="#EFFE4B" class="iso-stroke" />
+    <polygon points="340,595 550,490 550,512 340,617" fill="#12141A" class="iso-stroke" />
+
+    
+    <polygon points="340,385 550,490 340,595 130,490" fill="#EFFE4B" class="iso-stroke" />
+
+    
+    
+    <polyline points="292,432 324,438 308,454" fill="none" stroke="#12141A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="324" y1="459" x2="352" y2="445" stroke="#12141A" stroke-width="3" stroke-linecap="round" />
+
+    
+    <polygon points="236,488 366,423 386,433 256,498" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="270,505 420,430 440,440 290,515" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="304,522 414,467 434,477 324,532" fill="#12141A" class="iso-stroke" />
+
+    
+    <polygon points="430,459 450,449 470,459 450,469" fill="#FF4F1F" class="iso-stroke" />
+  </g>
+
+  
+  <g id="layer-card-engine">
+    
+    <polygon points="700,490 960,620 960,642 700,512" fill="#2563EB" class="iso-stroke" />
+    <polygon points="960,620 1220,490 1220,512 960,642" fill="#12141A" class="iso-stroke" />
+
+    
+    <polygon points="960,360 1220,490 960,620 700,490" fill="#2563EB" class="iso-stroke" />
+
+    
+    <polyline points="940,390 960,380 980,390" fill="none" stroke="#F6F3EC" stroke-width="2" />
+    <polyline points="940,590 960,600 980,590" fill="none" stroke="#F6F3EC" stroke-width="2" />
+    <polyline points="760,480 740,490 760,500" fill="none" stroke="#F6F3EC" stroke-width="2" />
+    <polyline points="1160,480 1180,490 1160,500" fill="none" stroke="#F6F3EC" stroke-width="2" />
+
+    
+    <line x1="960" y1="415" x2="960" y2="565" stroke="#12141A" stroke-width="2" />
+    <line x1="810" y1="490" x2="1110" y2="490" stroke="#12141A" stroke-width="2" />
+    <line x1="885" y1="452" x2="1035" y2="528" stroke="#12141A" stroke-width="2" />
+    <line x1="885" y1="528" x2="1035" y2="452" stroke="#12141A" stroke-width="2" />
+
+    
+    <polygon points="960,400 990,415 960,430 930,415" fill="#EFFE4B" class="iso-stroke" />
+    <polygon points="960,550 990,565 960,580 930,565" fill="#EFFE4B" class="iso-stroke" />
+    <polygon points="810,475 840,490 810,505 780,490" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="1110,475 1140,490 1110,505 1080,490" fill="#F6F3EC" class="iso-stroke" />
+
+    <polygon points="885,437 915,452 885,467 855,452" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="1035,437 1065,452 1035,467 1005,452" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="885,513 915,528 885,543 855,528" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="1035,513 1065,528 1035,543 1005,528" fill="#F6F3EC" class="iso-stroke" />
+
+    
+    <polygon points="900,490 960,520 960,532 900,502" fill="#EFFE4B" class="iso-stroke" />
+    <polygon points="960,520 1020,490 1020,502 960,532" fill="#12141A" class="iso-stroke" />
+    <polygon points="960,448 1020,478 960,508 900,478" fill="#EFFE4B" class="iso-stroke" />
+    <polygon points="960,466 984,478 960,490 936,478" fill="#FF4F1F" class="iso-stroke" />
+  </g>
+
+  
+  <g id="layer-card-output">
+    
+    <polygon points="1370,490 1580,595 1580,617 1370,512" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="1580,595 1790,490 1790,512 1580,617" fill="#FF4F1F" class="iso-stroke" />
+
+    
+    <polygon points="1580,385 1790,490 1580,595 1370,490" fill="#F6F3EC" class="iso-stroke" />
+
+    
+    <polygon points="1480,504 1580,554 1580,564 1480,514" fill="#F6F3EC" class="iso-stroke" />
+    <polygon points="1580,554 1680,504 1680,514 1580,564" fill="#12141A" class="iso-stroke" />
+    <polygon points="1580,454 1680,504 1580,554 1480,504" fill="#F6F3EC" class="iso-stroke" />
+
+    
+    <polygon points="1480,480 1580,530 1580,540 1480,490" fill="#EFFE4B" class="iso-stroke" />
+    <polygon points="1580,530 1680,480 1680,490 1580,540" fill="#12141A" class="iso-stroke" />
+    <polygon points="1580,430 1680,480 1580,530 1480,480" fill="#EFFE4B" class="iso-stroke" />
+
+    
+    <polygon points="1480,456 1580,506 1580,516 1480,466" fill="#FF4F1F" class="iso-stroke" />
+    <polygon points="1580,506 1680,456 1680,466 1580,516" fill="#12141A" class="iso-stroke" />
+    <polygon points="1580,406 1680,456 1580,506 1480,456" fill="#FF4F1F" class="iso-stroke" />
+
+    
+    <polygon points="1580,428 1636,456 1580,484 1524,456" fill="none" stroke="#F6F3EC" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="1580,446 1600,456 1580,466 1560,456" fill="#F6F3EC" class="iso-stroke" />
+  </g>
+
+  
+  <g id="layer-connector-ports">
+    <rect x="439" y="431" width="12" height="12" fill="#EFFE4B" stroke="#12141A" stroke-width="2" />
+    <rect x="439" y="559" width="12" height="12" fill="#12141A" stroke="#12141A" stroke-width="2" />
+    <rect x="1084" y="419" width="12" height="12" fill="#2563EB" stroke="#12141A" stroke-width="2" />
+    <rect x="1084" y="571" width="12" height="12" fill="#12141A" stroke="#12141A" stroke-width="2" />
+  </g>
+
+  
+  <g id="layer-typography">
+    
+    <text x="340" y="790" text-anchor="middle" font-size="34" text-rendering="geometricPrecision" class="label-title">PROMPT</text>
+    <text x="340" y="828" text-anchor="middle" font-size="16" text-rendering="geometricPrecision" class="label-index" opacity="0.72">01 // INPUT</text>
+
+    
+    <text x="960" y="790" text-anchor="middle" font-size="34" text-rendering="geometricPrecision" class="label-title">NANO 3 ENGINE</text>
+    <text x="960" y="828" text-anchor="middle" font-size="16" text-rendering="geometricPrecision" class="label-index" opacity="0.72">02 // SYNTHESIS</text>
+
+    
+    <text x="1580" y="790" text-anchor="middle" font-size="34" text-rendering="geometricPrecision" class="label-title">8K + SVG + ALPHA</text>
+    <text x="1580" y="828" text-anchor="middle" font-size="16" text-rendering="geometricPrecision" class="label-index" opacity="0.72">03 // OUTPUT</text>
+  </g>
+</svg>

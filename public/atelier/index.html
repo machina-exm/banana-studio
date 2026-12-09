@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ATELIER</title>
+  <meta name="description" content="Five objects built to outlast their owners, shot in separate depth layers: Porsche 911 GT3 RS, Leica M11, Rimowa Original Cabin, Teenage Engineering OP-1 Field and Rolex Submariner.">
+  <meta name="theme-color" content="#0e0f11">
+  <link rel="preload" href="../fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/layers/s1-scene.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage-loader" aria-hidden="true"><span class="loader-bar"><i></i></span></div>
+
+  <header class="chrome" id="chrome" inert>
+    <a class="wordmark" href="#top" data-action="top" aria-label="ATELIER, back to the top">ATELIER</a>
+    <nav class="chrome-actions" aria-label="Tools">
+      <button type="button" class="btn btn--ghost" data-open="inspector"><span class="hide-sm">Layer </span>Inspector</button>
+      <button type="button" class="btn btn--ghost" data-open="archive"><span class="hide-sm">Concept </span>Archive</button>
+    </nav>
+  </header>
+
+  <main id="stage" aria-label="ATELIER product story">
+
+    <!-- Porsche 911 GT3 RS: cover -->
+    <section class="scene" id="s1" data-ink="light" aria-labelledby="s1-title">
+      <div class="frame">
+        <div class="plane z-scene"><img src="assets/layers/s1-scene.webp" width="3840" height="2160" alt="Concrete wind tunnel at Weissach lit by a single ceiling strip"><span class="tag">z-scene · s1-scene.webp, 3840×2160, opaque</span></div>
+        <div class="plane z-type">
+          <h1 class="cover-title" id="s1-title">ATELIER</h1>
+          <div class="copy copy--s1">
+            <h2>Downforce, shaped in forged carbon.</h2>
+            <p>The GT3 RS swan-neck wing hangs from above, so the air under the blade stays clean. At 285 km/h it presses 860 kg of car into the tarmac.</p>
+          </div>
+          <span class="tag">type · live HTML text</span>
+        </div>
+        <div class="plane z-mid"><img src="assets/layers/s1-mid.webp" width="2560" height="1440" alt="Forged carbon swan-neck wing and chalk rear haunch of a 911 GT3 RS"><span class="tag">z-mid · s1-mid.webp, 69.5% alpha</span></div>
+        <div class="plane z-near"><img src="assets/layers/s1-near.webp" width="2560" height="1440" alt=""><span class="tag">z-near · s1-near.webp, 79.6% alpha</span></div>
+      </div>
+    </section>
+
+    <!-- Leica M11 -->
+    <section class="scene" id="s2" data-ink="light" aria-labelledby="s2-title">
+      <div class="frame">
+        <div class="plane z-scene"><img src="assets/layers/s2-scene.webp" width="3840" height="2160" alt="Warm slate studio in Wetzlar with a basalt pedestal"><span class="tag">z-scene · s2-scene.webp, 3840×2160, opaque</span></div>
+        <div class="plane z-type">
+          <div class="copy copy--s2">
+            <h2 id="s2-title">Focus by hand, frame with both eyes.</h2>
+            <p>The Leica M11 top plate is milled from solid metal, and every lens ring carries 0.2mm brass knurling your thumb finds without looking. Sixty megapixels, zero autofocus motors.</p>
+          </div>
+          <span class="tag">type · live HTML text</span>
+        </div>
+        <div class="plane z-mid"><img src="assets/layers/s2-mid.webp" width="2560" height="1440" alt="Leica M11 rangefinder on a basalt pedestal"><span class="tag">z-mid · s2-mid.webp, 76.9% alpha</span></div>
+        <div class="plane z-near"><img src="assets/layers/s2-near.webp" width="2560" height="1440" alt=""><span class="tag">z-near · s2-near.webp, 91.0% alpha</span></div>
+      </div>
+    </section>
+
+    <!-- Rimowa Original Cabin -->
+    <section class="scene" id="s3" data-ink="dark" aria-labelledby="s3-title">
+      <div class="frame">
+        <div class="plane z-scene"><img src="assets/layers/s3-scene.webp" width="3840" height="2160" alt="Sunlit limestone gallery in Cologne"><span class="tag">z-scene · s3-scene.webp, 3840×2160, opaque</span></div>
+        <div class="plane z-type">
+          <div class="copy copy--s3">
+            <h2 id="s3-title">One shell, grooved for decades of travel.</h2>
+            <p>The Original Cabin is riveted anodized aluminum, pressed with the same grooves Rimowa introduced in 1950. Every dent it picks up on the road stays as part of the case.</p>
+          </div>
+          <span class="tag">type · live HTML text</span>
+        </div>
+        <div class="plane z-mid"><img src="assets/layers/s3-mid.webp" width="2560" height="1440" alt="Silver grooved Rimowa Original Cabin on a limestone step"><span class="tag">z-mid · s3-mid.webp, 86.0% alpha</span></div>
+        <div class="plane z-near"><img src="assets/layers/s3-near.webp" width="2560" height="1440" alt=""><span class="tag">z-near · s3-near.webp, 79.6% alpha</span></div>
+      </div>
+    </section>
+
+    <!-- Teenage Engineering OP-1 Field -->
+    <section class="scene" id="s4" data-ink="dark" aria-labelledby="s4-title">
+      <div class="frame">
+        <div class="plane z-scene"><img src="assets/layers/s4-scene.webp" width="3840" height="2160" alt="Stockholm studio of raw concrete and Nordic birch"><span class="tag">z-scene · s4-scene.webp, 3840×2160, opaque</span></div>
+        <div class="plane z-type">
+          <div class="copy copy--s4">
+            <h2 id="s4-title">Synth, sampler and tape in one slab.</h2>
+            <p>The OP-1 Field chassis is milled from 6000-series aluminum and holds a synth, a sampler and a four-track tape machine. Four color-coded encoders, one braided cable, a full day of battery.</p>
+          </div>
+          <span class="tag">type · live HTML text</span>
+        </div>
+        <div class="plane z-mid"><img src="assets/layers/s4-mid.webp" width="2560" height="1440" alt="Teenage Engineering OP-1 Field angled on a concrete bench"><span class="tag">z-mid · s4-mid.webp, 72.2% alpha</span></div>
+        <div class="plane z-near"><img src="assets/layers/s4-near.webp" width="2560" height="1440" alt=""><span class="tag">z-near · s4-near.webp, 89.5% alpha</span></div>
+      </div>
+    </section>
+
+    <!-- Rolex Submariner: finale -->
+    <section class="scene" id="s5" data-ink="light" aria-labelledby="s5-title">
+      <div class="frame">
+        <div class="plane z-scene"><img src="assets/layers/s5-scene.webp" width="3840" height="2160" alt="Dark slate watchmaker vault in Geneva with an obsidian plinth"><span class="tag">z-scene · s5-scene.webp, 3840×2160, opaque</span></div>
+        <div class="plane z-type">
+          <div class="copy copy--s5">
+            <h2 id="s5-title">Made to outlive its first owner.</h2>
+            <p>The Submariner case is 904L Oystersteel and the bezel is Cerachrom ceramic, so the 60-minute scale keeps its color after decades in salt water. Sealed to 300 meters by a Triplock crown.</p>
+            <div class="cta-row">
+              <button type="button" class="btn btn--solid" data-open="inquiry">Request a viewing</button>
+              <button type="button" class="btn btn--line" data-open="inspector">See the layers</button>
+            </div>
+          </div>
+          <span class="tag">type · live HTML text</span>
+        </div>
+        <div class="plane z-mid"><img src="assets/layers/s5-mid.webp" width="2560" height="1440" alt="Oystersteel Rolex Submariner on an obsidian plinth"><span class="tag">z-mid · s5-mid.webp, 77.6% alpha</span></div>
+        <div class="plane z-near"><img src="assets/layers/s5-near.webp" width="2560" height="1440" alt=""><span class="tag">z-near · s5-near.webp, 84.4% alpha</span></div>
+      </div>
+    </section>
+
+    <!-- One-way physical wipes -->
+    <div class="wipe" id="wipe-column" aria-hidden="true"><div class="frame"><img src="assets/layers/wipe-column.webp" width="2560" height="1440" alt=""></div></div>
+    <div class="wipe" id="wipe-beam" aria-hidden="true"><div class="frame"><img src="assets/layers/wipe-beam.webp" width="2560" height="1440" alt=""></div></div>
+
+    <p class="xray-caption" id="xray-caption" aria-live="polite"></p>
+  </main>
+
+  <div class="scroll-track" id="top" aria-hidden="true"></div>
+
+  <!-- Layer Inspector -->
+  <dialog class="sheet sheet--side" id="inspector" aria-labelledby="inspector-title">
+    <form method="dialog" class="sheet-head">
+      <h2 id="inspector-title">Layer Inspector</h2>
+      <button class="icon-btn" value="close" aria-label="Close Layer Inspector">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <p class="sheet-sub" id="inspector-chapter"></p>
+    <ul class="layer-list" id="layer-list"></ul>
+    <label class="switch-row">
+      <input type="checkbox" id="rgba-toggle">
+      <span class="switch" aria-hidden="true"></span>
+      <span>Show raw RGBA transparency</span>
+    </label>
+    <div class="tool-row">
+      <button type="button" class="btn btn--line" data-action="xray">X-Ray layers <kbd>X</kbd></button>
+      <button type="button" class="btn btn--line" data-action="glide">Auto-glide <kbd>G</kbd></button>
+    </div>
+    <p class="sheet-note">Every plane is a separate Nano Banana 3 render. The cutouts carry native alpha, so the stage only moves them at different speeds.</p>
+    <p class="sheet-credit">Built in layers by Machina.</p>
+  </dialog>
+
+  <!-- Concept Archive -->
+  <dialog class="sheet sheet--full" id="archive" aria-labelledby="archive-title">
+    <form method="dialog" class="sheet-head">
+      <h2 id="archive-title">Concept Archive</h2>
+      <button class="icon-btn" value="close" aria-label="Close Concept Archive">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <p class="sheet-sub">Eleven brand objects, each prompted as a single still.</p>
+    <ul class="archive-grid" id="archive-grid"></ul>
+    <figure class="viewer" id="viewer" hidden>
+      <div class="viewer-media"><img id="viewer-img" alt=""></div>
+      <figcaption>
+        <strong id="viewer-brand"></strong>
+        <span id="viewer-object"></span>
+        <em id="viewer-technique"></em>
+      </figcaption>
+      <div class="viewer-nav">
+        <button type="button" class="btn btn--line" data-viewer="back">All concepts</button>
+        <button type="button" class="icon-btn" data-viewer="prev" aria-label="Previous concept"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="icon-btn" data-viewer="next" aria-label="Next concept"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </figure>
+  </dialog>
+
+  <!-- Viewing request -->
+  <dialog class="sheet sheet--center" id="inquiry" aria-labelledby="inquiry-title">
+    <form method="dialog" class="sheet-head">
+      <h2 id="inquiry-title">Request a viewing</h2>
+      <button class="icon-btn" value="close" aria-label="Close request form">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <form class="inquiry-form" id="inquiry-form">
+      <p class="sheet-sub">Pick an object and a city. We set up a private table with the piece, the tools and the person who services it.</p>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Object
+        <select name="object">
+          <option>Porsche 911 GT3 RS</option>
+          <option>Leica M11</option>
+          <option>Rimowa Original Cabin</option>
+          <option>Teenage Engineering OP-1 Field</option>
+          <option selected>Rolex Submariner</option>
+        </select>
+      </label>
+      <label>City
+        <select name="city"><option>Geneva</option><option>Stuttgart</option><option>Cologne</option><option>Stockholm</option><option>Wetzlar</option></select>
+      </label>
+      <button type="submit" class="btn btn--solid btn--block">Send request</button>
+    </form>
+    <p class="inquiry-done" id="inquiry-done" hidden>Request received. Expect a reply with two dates within two working days.</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
