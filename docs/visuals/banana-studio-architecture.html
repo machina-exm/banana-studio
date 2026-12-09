@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600, initial-scale=1">
+<title>Banana Studio architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F4F5; --paper-2: #EFEFF2; --card: #FFFFFF;
+    --ink: #111111; --muted: #6B6B6B; --soft: #A0A0A8;
+    --rule: #D9D9DE; --rule-solid: #C4C4CA;
+    --accent: #F93332; --accent-tint: rgba(249,51,50,0.10);
+    --accent-line: rgba(249,51,50,0.45);
+    --highlight: rgba(249,51,50,0.16);
+    --sprite: #18181B;
+  }
+  html[data-theme="dark"] {
+    --paper: #131316; --paper-2: #1E1E22; --card: #1A1A1E;
+    --ink: #F4F4F5; --muted: #A6A6AE; --soft: #7C7C84;
+    --rule: #2E2E34; --rule-solid: #3C3C44;
+    --accent: #F93332; --accent-tint: rgba(249,51,50,0.16);
+    --accent-line: rgba(249,51,50,0.55);
+    --highlight: rgba(249,51,50,0.32);
+    --sprite: #0E0E10;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--paper); }
+  body { position: relative; color: var(--ink); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .abs { position: absolute; }
+
+  mark {
+    color: inherit; background-color: transparent;
+    background-image: linear-gradient(var(--highlight), var(--highlight));
+    background-size: 100% 46%; background-position: 0 88%; background-repeat: no-repeat;
+    padding: 0 4px; margin: 0 -4px; border-radius: 2px;
+  }
+
+  /* title block */
+  .eyebrow { left: 48px; top: 24px; font: 500 12px/16px 'Geist Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { color: var(--accent); font-weight: 500; }
+  h1 { position: absolute; left: 48px; top: 44px; width: 1520px; font: 500 40px/48px 'Space Grotesk', sans-serif; letter-spacing: -0.025em; color: var(--ink); white-space: nowrap; }
+  h1 mark { padding: 0 6px; margin: 0 -6px; }
+
+  svg.layer { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; overflow: visible; }
+  svg.front { pointer-events: none; }
+
+  .zone { fill: none; stroke: var(--rule-solid); stroke-width: 1; stroke-dasharray: 4 3; }
+  .zmask { fill: var(--paper); }
+  .t-zone { font: 500 11px 'Geist Mono', monospace; letter-spacing: 0.16em; fill: var(--muted); }
+  .t-zone-a { fill: var(--accent); }
+
+  .w-acc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .w-mut { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+  .w-dash { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .m-acc { fill: var(--accent); }
+  .m-mut { fill: var(--muted); }
+  .mask { fill: var(--paper); }
+  .mask-card { fill: var(--card); }
+  .t-arrow { font: 500 10px 'Geist Mono', monospace; letter-spacing: 0.08em; fill: var(--muted); }
+  .t-arrow-a { font: 600 10px 'Geist Mono', monospace; letter-spacing: 0.08em; fill: var(--accent); }
+
+  /* nodes */
+  .node { position: absolute; background: var(--card); border: 1px solid var(--rule-solid); border-radius: 6px; }
+  .node.focal { border: 1.5px solid var(--accent); }
+  .node.store { background: var(--paper-2); border-color: var(--rule-solid); }
+  .node.mod { border-color: var(--rule); }
+  .band { position: absolute; left: 0; right: 0; top: 0; background: var(--accent-tint); border-radius: 5px 5px 0 0; border-bottom: 1px solid var(--accent-line); }
+
+  .row { display: flex; align-items: center; gap: 8px; }
+  .tag { font: 500 10px/16px 'Geist Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--rule-solid); border-radius: 2px; padding: 0 4px; height: 16px; display: inline-flex; align-items: center; }
+  .tag.a { color: var(--accent); border-color: var(--accent-line); }
+  .num { font: 600 12px/16px 'Geist Mono', monospace; letter-spacing: 0.08em; color: var(--accent); }
+  .ey { font: 500 10px/16px 'Geist Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .nm { font: 600 16px/24px 'Space Grotesk', sans-serif; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .nm-l { font: 600 20px/24px 'Space Grotesk', sans-serif; letter-spacing: -0.015em; color: var(--ink); white-space: nowrap; }
+  .file { font: 600 14px/20px 'Geist Mono', monospace; color: var(--ink); white-space: nowrap; }
+  .sub { font: 400 12px/16px 'Inter', sans-serif; color: var(--muted); white-space: nowrap; }
+  .lbl { font: 600 12px/16px 'Geist Mono', monospace; letter-spacing: 0.04em; color: var(--ink); white-space: nowrap; }
+
+  .chip { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 4px; background: var(--paper-2); border: 1px solid var(--rule); font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
+  .chip.a { background: var(--accent-tint); border-color: var(--accent-line); color: var(--ink); }
+  .chip.dash { background: transparent; border: 1px dashed var(--rule-solid); color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .ic { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .ic.s16 { width: 16px; height: 16px; }
+  .ic-m { color: var(--muted); }
+  .ic-a { color: var(--accent); }
+  .ibox { width: 40px; height: 40px; flex: none; border-radius: 4px; background: var(--paper-2); border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; }
+  .ibox.a { background: var(--accent-tint); border-color: var(--accent-line); }
+
+  .divider { height: 1px; background: var(--rule); }
+
+  /* capability rows */
+  .cap { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--card); }
+  .cap .txt { display: flex; flex-direction: column; gap: 2px; }
+
+  /* surface cards */
+  .surf { padding: 12px; display: flex; flex-direction: column; }
+  .frame { position: relative; width: 188px; height: 188px; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: var(--paper-2); flex: none; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .frame.sprite { background: var(--sprite); }
+  .frame.sprite img { object-fit: contain; }
+  .surf .chip { font-size: 10px; letter-spacing: 0; padding: 0 6px; }
+
+  /* telemetry strip */
+  .strip { left: 32px; top: 836px; width: 1536px; height: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .tel { background: var(--card); border: 1px solid var(--rule); border-radius: 6px; display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+  .tel .v { font: 600 20px/24px 'Space Grotesk', sans-serif; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .tel .k { font: 500 11px/16px 'Geist Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="abs eyebrow">Banana Studio <b>·</b> local architecture <b>·</b> gemini-nano-banana-3</div>
+<h1>Banana Studio turns one Gemini key into <mark>four interactive surfaces</mark>.</h1>
+
+<!-- BACK LAYER: zones -->
+<svg class="layer" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bsa-title bsa-desc">
+  <title id="bsa-title">Banana Studio architecture</title>
+  <desc id="bsa-desc">A Gemini API key authenticates gemini-nano-banana-3; a local Bun server with gemini.ts, layers.ts and store.ts serves four live surfaces: studio workbench, spatial canvas, interactive demos and the atelier parallax site.</desc>
+
+  <rect class="zone" x="32" y="116" width="256" height="704" rx="8"/>
+  <rect class="zmask" x="48" y="112" width="140" height="12"/>
+  <text class="t-zone" x="52" y="122">GOOGLE AI STUDIO</text>
+
+  <rect class="zone" x="336" y="116" width="272" height="704" rx="8"/>
+  <rect class="zmask" x="352" y="112" width="236" height="12"/>
+  <text class="t-zone" x="356" y="122">LOCAL BUN SERVER · ZERO DEPS</text>
+
+  <rect class="zone" x="640" y="116" width="928" height="704" rx="8"/>
+  <rect class="zmask" x="656" y="112" width="160" height="12"/>
+  <text class="t-zone t-zone-a" x="660" y="122">FOUR LIVE SURFACES</text>
+</svg>
+
+<!-- ============ LEFT ZONE ============ -->
+<!-- key node -->
+<div class="node" style="left:48px; top:148px; width:224px; height:64px; padding:12px;">
+  <div class="row">
+    <div class="ibox" style="width:40px;height:40px;">
+      <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><circle cx="6.5" cy="10" r="3.5"/><path d="M10 10h8M15 10v3M17.5 10v2.5"/></svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <div class="lbl">GEMINI_API_KEY</div>
+      <div class="sub">.env · one key</div>
+    </div>
+  </div>
+</div>
+
+<!-- engine node (focal) -->
+<div class="node focal" style="left:48px; top:260px; width:224px; height:544px; padding:0;">
+  <div class="band" style="height:80px;"></div>
+  <div style="position:relative; padding:12px;">
+    <div class="row" style="justify-content:space-between;">
+      <div class="row">
+        <svg aria-hidden="true" focusable="false" class="ic ic-a" viewBox="0 0 20 20"><path d="M10 2.5c.6 3.9 3.6 6.9 7.5 7.5-3.9.6-6.9 3.6-7.5 7.5-.6-3.9-3.6-6.9-7.5-7.5 3.9-.6 6.9-3.6 7.5-7.5z"/></svg>
+        <div class="nm">Nano Banana 3</div>
+      </div>
+      <span class="tag a">Engine</span>
+    </div>
+    <div style="margin-top:12px;"><span class="chip" style="background:var(--card);">gemini-nano-banana-3</span></div>
+  </div>
+
+  <div style="position:relative; padding:24px 12px 0; display:flex; flex-direction:column; gap:8px;">
+    <div class="ey" style="margin-bottom:0;">Capabilities</div>
+    <div class="cap">
+      <div class="ibox">
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><g fill="none" stroke="var(--muted)" stroke-width="1"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 2v20M12 2v20M17 2v20M2 7h20M2 12h20M2 17h20"/></g><rect x="17" y="2" width="5" height="5" fill="var(--accent)"/></svg>
+      </div>
+      <div class="txt"><div class="lbl">8K native</div><div class="sub">Full-res output</div></div>
+    </div>
+    <div class="cap">
+      <div class="ibox">
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><g fill="var(--rule-solid)"><rect x="2" y="2" width="5" height="5"/><rect x="12" y="2" width="5" height="5"/><rect x="7" y="7" width="5" height="5"/><rect x="17" y="7" width="5" height="5"/><rect x="2" y="12" width="5" height="5"/><rect x="12" y="12" width="5" height="5"/><rect x="7" y="17" width="5" height="5"/><rect x="17" y="17" width="5" height="5"/></g><circle cx="12" cy="12" r="6" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>
+      </div>
+      <div class="txt"><div class="lbl">TRANSPARENT</div><div class="sub">RGBA alpha sprites</div></div>
+    </div>
+    <div class="cap">
+      <div class="ibox a">
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z" stroke="var(--accent)"/><path d="M3 12l9 4.5 9-4.5" stroke="var(--muted)"/><path d="M3 16.5l9 4.5 9-4.5" stroke="var(--muted)"/></svg>
+      </div>
+      <div class="txt"><div class="lbl"><mark>SVG_LAYERING</mark></div><div class="sub">Live vector layers</div></div>
+    </div>
+    <div class="cap">
+      <div class="ibox">
+        <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24"><g fill="var(--rule-solid)"><rect x="3" y="15" width="4" height="6" rx="1"/><rect x="10" y="10" width="4" height="11" rx="1"/></g><rect x="17" y="4" width="4" height="17" rx="1" fill="var(--accent)"/></svg>
+      </div>
+      <div class="txt"><div class="lbl">HIGH thinking</div><div class="sub">Top reasoning level</div></div>
+    </div>
+
+    <div class="divider" style="margin-top:8px;"></div>
+    <div class="ey">Also routes</div>
+    <div class="chips">
+      <span class="chip dash">NB 2.1</span>
+      <span class="chip dash">NB Pro</span>
+      <span class="chip dash">Model race</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CENTER ZONE ============ -->
+<!-- server container (focal) -->
+<div class="node focal" style="left:352px; top:148px; width:240px; height:528px;">
+  <div class="band" style="height:104px;"></div>
+  <div style="position:relative; padding:12px;">
+    <div class="row" style="justify-content:space-between;">
+      <div class="row">
+        <svg aria-hidden="true" focusable="false" class="ic ic-a" viewBox="0 0 20 20"><rect x="2.5" y="3" width="15" height="5.5" rx="1.5"/><rect x="2.5" y="11.5" width="15" height="5.5" rx="1.5"/><path d="M5.5 5.75h1M5.5 14.25h1M10 5.75h4.5M10 14.25h4.5"/></svg>
+        <div class="nm-l">server.ts</div>
+      </div>
+      <span class="tag a">Hub</span>
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <span class="chip a"><mark>127.0.0.1:5177</mark></span>
+      <span class="chip" style="background:var(--card);">Bun.serve</span>
+    </div>
+    <div class="sub" style="margin-top:8px; font-family:'Geist Mono',monospace; font-size:11px; letter-spacing:0.04em;">4 routes · static + API</div>
+  </div>
+</div>
+
+<!-- module: gemini.ts -->
+<div class="node mod" style="left:368px; top:260px; width:208px; height:128px; padding:12px;">
+  <div class="row">
+    <svg aria-hidden="true" focusable="false" class="ic ic-a" viewBox="0 0 20 20"><path d="M7 5l-4 5 4 5M13 5l4 5-4 5"/></svg>
+    <div class="file">gemini.ts</div>
+  </div>
+  <div class="sub" style="margin-top:4px;"><mark>REST + SSE stream</mark></div>
+  <svg aria-hidden="true" focusable="false" width="184" height="20" viewBox="0 0 184 20" style="display:block; margin-top:12px;">
+    <g fill="var(--rule-solid)"><rect x="0" y="6" width="12" height="8" rx="2"/><rect x="16" y="6" width="12" height="8" rx="2"/><rect x="32" y="6" width="12" height="8" rx="2"/><rect x="48" y="6" width="12" height="8" rx="2"/><rect x="64" y="6" width="12" height="8" rx="2"/><rect x="80" y="6" width="12" height="8" rx="2"/><rect x="96" y="6" width="12" height="8" rx="2"/><rect x="112" y="6" width="12" height="8" rx="2"/></g>
+    <rect x="128" y="6" width="12" height="8" rx="2" fill="var(--accent)"/>
+    <path d="M148 10h28" stroke="var(--muted)" stroke-width="1.2"/><path d="M176 6l6 4-6 4z" fill="var(--muted)"/>
+  </svg>
+  <div class="chips" style="margin-top:12px;"><span class="chip">REST</span><span class="chip">SSE chunks</span></div>
+</div>
+
+<!-- module: layers.ts -->
+<div class="node mod" style="left:368px; top:396px; width:208px; height:128px; padding:12px;">
+  <div class="row">
+    <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><path d="M10 2.5l7.5 3.75L10 10 2.5 6.25z"/><path d="M2.5 10L10 13.75 17.5 10"/><path d="M2.5 13.75L10 17.5l7.5-3.75"/></svg>
+    <div class="file">layers.ts</div>
+  </div>
+  <div class="sub" style="margin-top:4px;">SVG sanitizer + stack</div>
+  <svg aria-hidden="true" focusable="false" width="184" height="20" viewBox="0 0 184 20" style="display:block; margin-top:12px;">
+    <g fill="var(--card)" stroke="var(--rule-solid)" stroke-width="1"><rect x="0.5" y="2.5" width="40" height="15" rx="2"/><rect x="48.5" y="2.5" width="40" height="15" rx="2"/><rect x="96.5" y="2.5" width="40" height="15" rx="2"/></g>
+    <rect x="144.5" y="2.5" width="39" height="15" rx="2" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1"/>
+    <g font-family="Geist Mono, monospace" font-size="8" fill="var(--muted)" text-anchor="middle"><text x="20.5" y="13">L1</text><text x="68.5" y="13">L2</text><text x="116.5" y="13">L3</text></g>
+    <text x="164" y="13" font-family="Geist Mono, monospace" font-size="8" fill="var(--accent)" text-anchor="middle">&lt;text&gt;</text>
+  </svg>
+  <div class="chips" style="margin-top:12px;"><span class="chip">sanitize</span><span class="chip">merge layers</span></div>
+</div>
+
+<!-- module: store.ts -->
+<div class="node mod" style="left:368px; top:532px; width:208px; height:128px; padding:12px;">
+  <div class="row">
+    <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><path d="M4 7.5a6 6 0 0 1 10.5-2.5M16 12.5a6 6 0 0 1-10.5 2.5"/><path d="M14.5 2.5v2.5H12M5.5 17.5V15H8"/></svg>
+    <div class="file">store.ts</div>
+  </div>
+  <div class="sub" style="margin-top:4px;">Live disk sync</div>
+  <svg aria-hidden="true" focusable="false" width="184" height="20" viewBox="0 0 184 20" style="display:block; margin-top:12px;">
+    <g fill="var(--paper-2)" stroke="var(--rule-solid)" stroke-width="1">
+      <rect x="0.5" y="2.5" width="15" height="15" rx="2"/><rect x="20.5" y="2.5" width="15" height="15" rx="2"/><rect x="40.5" y="2.5" width="15" height="15" rx="2"/><rect x="60.5" y="2.5" width="15" height="15" rx="2"/><rect x="80.5" y="2.5" width="15" height="15" rx="2"/><rect x="100.5" y="2.5" width="15" height="15" rx="2"/>
+    </g>
+    <rect x="120.5" y="2.5" width="15" height="15" rx="2" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1"/>
+    <path d="M144 10h32" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M176 6l6 4-6 4z" fill="var(--muted)"/>
+  </svg>
+  <div class="chips" style="margin-top:12px;"><span class="chip">save</span><span class="chip">replay chain</span></div>
+</div>
+
+<!-- disk node -->
+<div class="node store" style="left:352px; top:708px; width:240px; height:96px; padding:12px;">
+  <div class="row">
+    <div class="ibox" style="background:var(--card);">
+      <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><ellipse cx="10" cy="4.5" rx="6.5" ry="2.5"/><path d="M3.5 4.5v11c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-11M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <div class="file">outputs/</div>
+      <div class="sub">Every generation on disk</div>
+    </div>
+  </div>
+  <div class="chips" style="margin-top:12px;"><span class="chip" style="background:var(--card);">gens/</span><span class="chip" style="background:var(--card);">refs/</span><span class="chip" style="background:var(--card);">.trash/</span></div>
+</div>
+
+<!-- ============ RIGHT ZONE: 4 surface cards ============ -->
+<!-- 01 Studio workbench -->
+<div class="node surf" style="left:656px; top:268px; width:212px; height:536px;">
+  <div class="row" style="justify-content:space-between; height:20px;">
+    <div class="row"><span class="num">01</span><span class="ey">Studio</span></div>
+    <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><path d="M3 17l3.5-1 9-9a1.75 1.75 0 0 0-2.5-2.5l-9 9z"/><path d="M11.5 6l2.5 2.5"/></svg>
+  </div>
+  <div class="nm" style="margin-top:4px;">Studio workbench</div>
+  <div class="frame" style="margin-top:12px;"><img src="./assets/porsche-macro.jpg" style="object-position:50% 45%;" alt="Carbon wing macro"></div>
+  <div class="frame" style="margin-top:8px;"><img src="./assets/bugatti-gold.jpg" style="object-position:50% 50%;" alt="Gold hypercar"></div>
+  <div class="chips" style="margin-top:12px;">
+    <span class="chip a"><mark>Live generate</mark></span><span class="chip">Mask</span>
+    <span class="chip">Red-box edit</span><span class="chip">SVG layers</span>
+  </div>
+</div>
+
+<!-- 02 Spatial canvas -->
+<div class="node surf" style="left:884px; top:268px; width:212px; height:536px;">
+  <div class="row" style="justify-content:space-between; height:20px;">
+    <div class="row"><span class="num">02</span><span class="ey">Canvas</span></div>
+    <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><rect x="2.5" y="3" width="5" height="5" rx="1"/><rect x="12.5" y="3" width="5" height="5" rx="1"/><rect x="7.5" y="12" width="5" height="5" rx="1"/><path d="M7.5 5.5h5M5 8v3.5a1 1 0 0 0 1 1h1.5M15 8v3.5a1 1 0 0 1-1 1h-1.5"/></svg>
+  </div>
+  <div class="nm" style="margin-top:4px;">Spatial canvas &amp; nodes</div>
+  <div class="frame" style="margin-top:12px;"><img src="./assets/kineta-web.jpg" style="object-position:100% 50%; transform:scale(1.2); transform-origin:100% 50%;" alt="Web hero render"></div>
+  <div class="frame" style="margin-top:8px;"><img src="./assets/ugc-hero.jpg" style="object-position:50% 30%;" alt="UGC portrait"></div>
+  <div class="chips" style="margin-top:12px;">
+    <span class="chip a"><mark>293 assets</mark></span><span class="chip">14 boards</span>
+    <span class="chip">6 node chains</span>
+  </div>
+</div>
+
+<!-- 03 Interactive demos -->
+<div class="node surf" style="left:1112px; top:268px; width:212px; height:536px;">
+  <div class="row" style="justify-content:space-between; height:20px;">
+    <div class="row"><span class="num">03</span><span class="ey">Demos</span></div>
+    <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><rect x="2" y="6" width="16" height="9" rx="4.5"/><path d="M6 9v3M4.5 10.5h3"/><circle cx="13" cy="9.5" r=".6"/><circle cx="15" cy="11.5" r=".6"/></svg>
+  </div>
+  <div class="nm" style="margin-top:4px;">Interactive demos</div>
+  <div class="frame" style="margin-top:12px;"><img src="./assets/milan-desk.jpg" style="object-position:50% 50%;" alt="Relit desk scene"></div>
+  <div class="frame sprite" style="margin-top:8px;"><img src="./assets/boss-mecha.png" alt="Boss sprite"></div>
+  <div class="chips" style="margin-top:12px;">
+    <span class="chip a"><mark>165 FPS game</mark></span><span class="chip">3D relight</span>
+    <span class="chip">6-layer isolation</span>
+  </div>
+</div>
+
+<!-- 04 Atelier -->
+<div class="node surf" style="left:1340px; top:268px; width:212px; height:536px;">
+  <div class="row" style="justify-content:space-between; height:20px;">
+    <div class="row"><span class="num">04</span><span class="ey">Atelier</span></div>
+    <svg aria-hidden="true" focusable="false" class="ic ic-m" viewBox="0 0 20 20"><rect x="2.5" y="5" width="10" height="10" rx="1"/><path d="M15 5.5v9M17.5 6.5v7"/></svg>
+  </div>
+  <div class="nm" style="margin-top:4px;">Atelier 4K parallax</div>
+  <div class="frame" style="margin-top:12px;"><img src="./assets/leica-ad.png" style="object-position:100% 50%;" alt="Camera ad"></div>
+  <div class="frame" style="margin-top:8px;"><img src="./assets/porsche-card.jpg" style="object-position:50% 50%;" alt="Sports car card"></div>
+  <div class="chips" style="margin-top:12px;">
+    <span class="chip">5 chapters</span><span class="chip">3D X-Ray</span>
+    <span class="chip a"><mark>4 depth planes</mark></span>
+  </div>
+</div>
+
+<!-- FRONT LAYER: connectors + labels (endpoints touch node edges only) -->
+<svg class="layer front" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <marker id="a-acc" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" class="m-acc"/></marker>
+    <marker id="a-mut" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" class="m-mut"/></marker>
+  </defs>
+
+  <!-- key -> engine -->
+  <path class="w-acc" d="M160 212 V260" marker-end="url(#a-acc)"/>
+  <rect class="mask" x="168" y="228" width="40" height="12" rx="2"/>
+  <text class="t-arrow-a" x="172" y="237">AUTH</text>
+
+  <!-- gemini.ts -> engine (REST) -->
+  <path class="w-acc" d="M368 300 H272" marker-end="url(#a-acc)"/>
+  <rect class="mask" x="292" y="282" width="40" height="12" rx="2"/>
+  <text class="t-arrow-a" x="312" y="291" text-anchor="middle">REST</text>
+
+  <!-- engine -> gemini.ts (SSE return) -->
+  <path class="w-dash" d="M272 344 H368" marker-end="url(#a-mut)"/>
+  <rect class="mask" x="292" y="326" width="40" height="12" rx="2"/>
+  <text class="t-arrow" x="312" y="335" text-anchor="middle">SSE</text>
+
+  <!-- store.ts -> outputs/ -->
+  <path class="w-dash" d="M472 660 V708" marker-end="url(#a-mut)"/>
+  <rect class="mask" x="480" y="684" width="40" height="12" rx="2"/>
+  <text class="t-arrow" x="484" y="693">SYNC</text>
+
+  <!-- server -> 4 surfaces (nested staircase, no crossings) -->
+  <path class="w-acc" d="M592 236 H754 Q762 236 762 244 V268" marker-end="url(#a-acc)"/>
+  <path class="w-acc" d="M592 212 H982 Q990 212 990 220 V268" marker-end="url(#a-acc)"/>
+  <path class="w-acc" d="M592 188 H1210 Q1218 188 1218 196 V268" marker-end="url(#a-acc)"/>
+  <path class="w-acc" d="M592 164 H1438 Q1446 164 1446 172 V268" marker-end="url(#a-acc)"/>
+
+  <rect class="mask" x="696" y="218" width="44" height="12" rx="2"/>
+  <text class="t-arrow-a" x="736" y="227" text-anchor="end">GET /</text>
+  <rect class="mask" x="884" y="194" width="88" height="12" rx="2"/>
+  <text class="t-arrow-a" x="968" y="203" text-anchor="end">GET /canvas/</text>
+  <rect class="mask" x="1120" y="170" width="80" height="12" rx="2"/>
+  <text class="t-arrow-a" x="1196" y="179" text-anchor="end">GET /demos/</text>
+  <rect class="mask" x="1336" y="146" width="96" height="12" rx="2"/>
+  <text class="t-arrow-a" x="1428" y="155" text-anchor="end">GET /atelier/</text>
+</svg>
+
+<!-- telemetry strip -->
+<div class="abs strip">
+  <div class="tel">
+    <svg aria-hidden="true" focusable="false" class="ic ic-a s16" viewBox="0 0 20 20"><path d="M10 2.5l7 3.5v8l-7 3.5-7-3.5V6z"/><path d="M3 6l7 3.5L17 6M10 9.5v8"/></svg>
+    <span class="v"><mark>0</mark></span><span class="k">npm runtime deps</span>
+  </div>
+  <div class="tel">
+    <svg aria-hidden="true" focusable="false" class="ic ic-m s16" viewBox="0 0 20 20"><path d="M11 2.5L4.5 11H10l-1 6.5L15.5 9H10z"/></svg>
+    <span class="v">0</span><span class="k">build step</span>
+  </div>
+  <div class="tel">
+    <svg aria-hidden="true" focusable="false" class="ic ic-m s16" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M12.5 7.25c-.5-.9-1.4-1.25-2.5-1.25-1.4 0-2.5.75-2.5 2s1.1 1.6 2.5 2 2.5.75 2.5 2-1.1 2-2.5 2c-1.1 0-2-.35-2.5-1.25M10 4.5V6M10 14v1.5"/></svg>
+    <span class="v"><mark>$0.034–$0.34</mark></span><span class="k">per image</span>
+  </div>
+  <div class="tel">
+    <svg aria-hidden="true" focusable="false" class="ic ic-m s16" viewBox="0 0 20 20"><path d="M10 3v14M5 17h10M4 6h12"/><path d="M4 6l-2 5a2.5 2.5 0 0 0 4 0zM16 6l-2 5a2.5 2.5 0 0 0 4 0z"/></svg>
+    <span class="v">MIT</span><span class="k">open source</span>
+  </div>
+</div>
+
+</body>
+</html>

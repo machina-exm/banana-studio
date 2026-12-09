@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1600, initial-scale=1">
+<title>NB3 skills pipeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4F4F5;
+    --paper-2: #EFEFF2;
+    --zone: #EBEBEE;
+    --card: #FFFFFF;
+    --ink: #111111;
+    --muted: #6B6B6B;
+    --soft: #A0A0A8;
+    --rule: #D9D9DE;
+    --rule-solid: #C4C4CA;
+    --accent: #F93332;
+    --accent-tint: rgba(249,51,50,0.10);
+    --tint-solid: #FEEBEB;
+    --highlight: rgba(249,51,50,0.18);
+    --frame-dk: #141416;
+    --chk-a: #1C1C20;
+    --chk-b: #141416;
+  }
+  html[data-theme="dark"] {
+    --paper: #131316;
+    --paper-2: #1E1E22;
+    --zone: #17171A;
+    --card: #1A1A1E;
+    --ink: #F4F4F5;
+    --muted: #A6A6AE;
+    --soft: #7C7C84;
+    --rule: #2E2E34;
+    --rule-solid: #3C3C44;
+    --accent: #F93332;
+    --accent-tint: rgba(249,51,50,0.16);
+    --tint-solid: #2A1618;
+    --highlight: rgba(249,51,50,0.34);
+    --frame-dk: #0C0C0E;
+    --chk-a: #18181C;
+    --chk-b: #0C0C0E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--paper); }
+  body { color: var(--ink); font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1600px; height: 900px; background: var(--paper); }
+
+  /* straight marker stroke: flat band, zero rotation */
+  mark {
+    color: inherit;
+    background-color: transparent;
+    background-image: linear-gradient(var(--highlight), var(--highlight));
+    background-size: 100% 48%;
+    background-position: 0 90%;
+    background-repeat: no-repeat;
+    padding: 0 4px;
+    margin: 0 -4px;
+    border-radius: 2px;
+  }
+  .chip mark, .otag mark { background-size: 100% 100%; background-position: 0 0; padding: 0 4px; margin: 0 -2px; }
+
+  /* title block */
+  .eyebrow { position: absolute; left: 64px; top: 28px; width: 1472px; height: 16px; display: flex; align-items: center; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .eyebrow .m { color: var(--muted); font-weight: 500; }
+  .eyebrow .a { color: var(--accent); }
+  .eyebrow .rl { flex: 1; height: 1px; background: var(--rule-solid); }
+  h1 { position: absolute; left: 64px; top: 52px; width: 1472px; font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 46px; line-height: 56px; letter-spacing: -0.025em; color: var(--ink); white-space: nowrap; }
+
+  /* lanes */
+  .zone { position: absolute; left: 64px; width: 1512px; height: 220px; background: var(--zone); border: 1px solid var(--rule); border-radius: 8px; z-index: 0; }
+  #wires { position: absolute; left: 0; top: 0; z-index: 1; }
+  .w-acc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  .w-mut { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+  .m-acc { fill: var(--accent); }
+  .m-mut { fill: var(--muted); }
+  .jdot { fill: var(--muted); }
+  .albl { position: absolute; z-index: 3; height: 16px; padding: 0 4px; transform: translateX(-50%); font-family: 'Geist Mono', monospace; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--zone); white-space: nowrap; }
+  .albl.a { color: var(--accent); }
+
+  .card { position: absolute; z-index: 2; width: 252px; height: 196px; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; }
+  .card > * { position: absolute; }
+  .card.ship { border-color: var(--accent); }
+  .badge { left: 12px; top: 12px; width: 24px; height: 24px; border-radius: 12px; border: 1.5px solid var(--accent); color: var(--accent); font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .ship .badge { background: var(--accent); color: var(--card); }
+  .ttl { left: 44px; top: 12px; right: 12px; height: 24px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 24px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .frame { left: 12px; top: 44px; width: 228px; height: 112px; border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); background: var(--paper-2); }
+  .frame.dk { background: var(--frame-dk); border-color: var(--rule-solid); }
+  .frame > * { position: absolute; }
+  .frame img.cv { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame img.ct { left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+  .frame .half { left: 0; top: 0; width: 136px; height: 100%; object-fit: cover; }
+  .frame .side { left: 136px; top: 0; width: 92px; height: 100%; border-left: 1px solid var(--rule); background: var(--card); }
+  .frame svg.ov { left: 0; top: 0; width: 100%; height: 100%; }
+  .chips { left: 12px; top: 164px; right: 12px; height: 20px; display: flex; gap: 6px; }
+  .chip { height: 20px; padding: 0 6px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; border: 1px solid var(--rule); background: var(--paper-2); font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .chip.a { border-color: var(--accent); background: var(--card); color: var(--accent); }
+  .otag { height: 20px; padding: 0 6px; display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; border: 1px solid var(--rule); background: var(--card); font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 600; color: var(--ink); white-space: nowrap; letter-spacing: 0.04em; }
+  .otag.a { color: var(--accent); border-color: var(--accent); }
+
+  /* skill card */
+  .skill { position: absolute; z-index: 2; left: 80px; width: 184px; height: 196px; background: var(--card); border: 1px solid var(--rule-solid); border-radius: 6px; }
+  .skill > * { position: absolute; }
+  .ibox { left: 12px; top: 12px; width: 36px; height: 36px; border-radius: 6px; border: 1px solid var(--accent); background: var(--tint-solid); display: flex; align-items: center; justify-content: center; }
+  .sk-ey { left: 60px; top: 12px; font-family: 'Geist Mono', monospace; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.14em; color: var(--accent); white-space: nowrap; }
+  .sk-n { left: 60px; top: 32px; font-family: 'Geist Mono', monospace; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.14em; color: var(--muted); white-space: nowrap; }
+  .sk-name { left: 12px; top: 60px; font-family: 'Geist Mono', monospace; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .sk-file { left: 12px; top: 88px; }
+  .sk-rule { left: 12px; right: 12px; top: 120px; height: 1px; background: var(--rule); }
+  .sk-out-l { left: 12px; top: 132px; font-family: 'Geist Mono', monospace; font-size: 10px; line-height: 12px; font-weight: 500; letter-spacing: 0.16em; color: var(--soft); white-space: nowrap; }
+  .sk-out { left: 12px; top: 148px; font-family: 'Inter', sans-serif; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .dots { left: 12px; top: 176px; display: flex; gap: 4px; }
+  .dots i { display: block; width: 28px; height: 4px; border-radius: 2px; background: var(--rule-solid); }
+  .dots i.r { background: var(--accent); }
+
+  .ic { width: 20px; height: 20px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .ic.s { width: 16px; height: 16px; stroke-width: 1.8; }
+  .ic.sm { width: 12px; height: 12px; stroke-width: 2; stroke: var(--muted); }
+  .ic.mu { stroke: var(--muted); }
+
+  /* drawn panel strokes */
+  .ln-ink { fill: none; stroke: var(--ink); stroke-width: 1; }
+  .ln-mut { fill: none; stroke: var(--muted); stroke-width: 1; }
+  .ln-soft { fill: none; stroke: var(--rule-solid); stroke-width: 1; }
+  .ln-acc { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+  .ln-acc-d { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .ln-mut-d { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+  .f-acc { fill: var(--accent); }
+  .f-tint { fill: var(--tint-solid); }
+  .f-card { fill: var(--card); }
+  .f-p2 { fill: var(--paper-2); }
+  .tx { font-family: 'Geist Mono', monospace; font-size: 9px; font-weight: 600; letter-spacing: 0.06em; fill: var(--muted); }
+  .tx.a { fill: var(--accent); }
+
+  /* bottom strip */
+  .strip { position: absolute; left: 64px; top: 836px; width: 1512px; height: 32px; display: flex; gap: 16px; z-index: 2; }
+  .sc { flex: 1; height: 32px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--rule-solid); background: var(--card); font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  .sc .lb { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; color: var(--accent); }
+  .sc .sep { width: 1px; height: 16px; background: var(--rule); }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div class="eyebrow">
+    <svg class="ic s" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.6 3.6l2 2M10.4 10.4l2 2M12.4 3.6l-2 2M5.6 10.4l-2 2"/></svg>
+    <span>Banana Studio</span><span class="m">·</span><span class="m">Nano Banana 3 skill pack</span>
+    <span class="rl"></span>
+    <span class="a">3 skills</span><span class="m">·</span><span class="m">12 steps</span><span class="m">·</span><span class="m">1 API key</span>
+  </div>
+  <h1>Three Nano Banana 3 skills turn prompts into <mark>shippable builds</mark>.</h1>
+
+  <!-- lane zones -->
+  <div class="zone" style="top:132px"></div>
+  <div class="zone" style="top:364px"></div>
+  <div class="zone" style="top:596px"></div>
+
+  <!-- connectors (drawn before cards) -->
+  <svg id="wires" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="w-title w-desc">
+    <title id="w-title">Three Nano Banana 3 skill pipelines</title>
+    <desc id="w-desc">An install spine from the skills folder feeds three skills. Each skill runs four steps left to right: sprite game, brand campaign, and 3D viewer.</desc>
+    <defs>
+      <marker id="ah-acc" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" class="m-acc"/></marker>
+      <marker id="ah-mut" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L8,4 L0,8 Z" class="m-mut"/></marker>
+    </defs>
+    <!-- install spine: skills folder chip -> each skill -->
+    <path class="w-mut" d="M64,852 H48 Q40,852 40,844 V250 Q40,242 48,242 H78" marker-end="url(#ah-mut)"/>
+    <path class="w-mut" d="M40,474 H78" marker-end="url(#ah-mut)"/>
+    <path class="w-mut" d="M40,706 H78" marker-end="url(#ah-mut)"/>
+    <circle class="jdot" cx="40" cy="474" r="3"/>
+    <circle class="jdot" cx="40" cy="706" r="3"/>
+    <!-- lane 1 -->
+    <path class="w-acc" d="M264,242 H334" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M588,242 H658" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M912,242 H982" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M1236,242 H1306" marker-end="url(#ah-acc)"/>
+    <!-- lane 2 -->
+    <path class="w-acc" d="M264,474 H334" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M588,474 H658" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M912,474 H982" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M1236,474 H1306" marker-end="url(#ah-acc)"/>
+    <!-- lane 3 -->
+    <path class="w-acc" d="M264,706 H334" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M588,706 H658" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M912,706 H982" marker-end="url(#ah-acc)"/>
+    <path class="w-acc" d="M1236,706 H1306" marker-end="url(#ah-acc)"/>
+  </svg>
+
+  <!-- arrow labels (masked, 6px above the stroke) -->
+  <div class="albl" style="left:300px;top:220px">prompt</div>
+  <div class="albl" style="left:624px;top:220px">ref img</div>
+  <div class="albl" style="left:948px;top:220px">sheets</div>
+  <div class="albl" style="left:1272px;top:220px">frames</div>
+
+  <div class="albl" style="left:300px;top:452px">brief</div>
+  <div class="albl" style="left:624px;top:452px">ref img</div>
+  <div class="albl" style="left:948px;top:452px">hero</div>
+  <div class="albl" style="left:1272px;top:452px">split</div>
+
+  <div class="albl" style="left:300px;top:684px">photo</div>
+  <div class="albl" style="left:624px;top:684px">1:1 px</div>
+  <div class="albl" style="left:948px;top:684px">16-bit</div>
+  <div class="albl" style="left:1272px;top:684px">rgb</div>
+
+  <!-- ================= LANE 1 · nb3-sprite-game ================= -->
+  <div class="skill" style="top:144px">
+    <div class="ibox"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6h8a4 4 0 0 1 4 4v1a3 3 0 0 1-5.2 2L12 12H8l-.8 1A3 3 0 0 1 2 11v-1a4 4 0 0 1 4-4z"/><path d="M6 8.5v3M4.5 10h3"/><circle cx="13" cy="9" r=".6"/><circle cx="14.5" cy="11" r=".6"/></svg></div>
+    <div class="sk-ey">SKILL 01</div>
+    <div class="sk-n">4 STEPS</div>
+    <div class="sk-name">nb3-sprite-game</div>
+    <div class="sk-file chip"><svg class="ic sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h4l2 2v8H3z"/><path d="M7 1v2h2"/></svg>generate_sprites.ts</div>
+    <div class="sk-rule"></div>
+    <div class="sk-out-l">SHIPS</div>
+    <div class="sk-out">Playable web game</div>
+    <div class="dots"><i></i><i></i><i></i><i class="r"></i></div>
+  </div>
+
+  <div class="card" style="left:336px;top:144px">
+    <div class="badge">1</div>
+    <div class="ttl">Hero master sheet</div>
+    <div class="frame dk">
+      <svg class="ov" viewBox="0 0 228 112" aria-hidden="true"><defs><pattern id="chk1" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--chk-b)"/><rect width="4" height="4" fill="var(--chk-a)"/><rect x="4" y="4" width="4" height="4" fill="var(--chk-a)"/></pattern></defs><rect width="228" height="112" fill="url(#chk1)"/></svg>
+      <img class="ct" src="./assets/hero-slash.png" alt="Four-frame hero sprite sheet on a transparent background">
+    </div>
+    <div class="chips"><span class="chip">4:1</span><span class="chip a"><mark>TRANSPARENT</mark></span><span class="chip">4 frames</span></div>
+  </div>
+
+  <div class="card" style="left:660px;top:144px">
+    <div class="badge">2</div>
+    <div class="ttl">Ref-locked roster</div>
+    <div class="frame dk">
+      <img class="ct" src="./assets/boss-mecha.png" alt="Boss mecha sprite pair generated from the locked reference">
+    </div>
+    <div class="chips"><span class="chip">idle · slash · dash · boss</span></div>
+  </div>
+
+  <div class="card" style="left:984px;top:144px">
+    <div class="badge">3</div>
+    <div class="ttl">Alpha-column slicer</div>
+    <div class="frame dk">
+      <img class="ct" src="./assets/hero-slash.png" alt="Hero sheet split into frames along transparent columns">
+      <svg class="ov" viewBox="0 0 228 112" aria-hidden="true">
+        <path class="ln-acc-d" d="M57,16 V96 M114,16 V96 M171,16 V96"/>
+        <path class="ln-acc" d="M4,82 H224"/>
+        <path class="ln-acc" d="M4,20 V16 H8 M53,16 H57 M61,16 H65 M110,16 H114 M118,16 H122 M167,16 H171 M175,16 H179 M220,16 H224 V20"/>
+      </svg>
+    </div>
+    <div class="chips"><span class="chip">auto-trim</span><span class="chip">foot baseline</span></div>
+  </div>
+
+  <div class="card ship" style="left:1308px;top:144px">
+    <div class="badge">4</div>
+    <div class="ttl"><mark>165 FPS</mark> game + atlas</div>
+    <div class="frame">
+      <img class="cv" src="./assets/kyoto-sky.jpg" alt="Kyoto night sky game background">
+      <div style="left:12px;top:44px;width:60px;height:60px;overflow:hidden"><img src="./assets/hero-slash.png" alt="Hero sprite frame in game" style="position:absolute;left:0;top:0;width:240px;height:60px"></div>
+      <div class="otag a" style="left:8px;top:8px">165 FPS</div>
+      <div class="otag" style="right:8px;top:8px"><svg class="ic sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 1.5h4v4h-4zM6.5 1.5h4v4h-4zM1.5 6.5h4v4h-4zM6.5 6.5h4v4h-4z"/></svg>atlas</div>
+    </div>
+    <div class="chips"><span class="chip">PNG sheet + JSON</span></div>
+  </div>
+
+  <!-- ================= LANE 2 · nb3-brand-campaign ================= -->
+  <div class="skill" style="top:376px">
+    <div class="ibox"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 7a1.5 1.5 0 0 1 1.5-1.5h2.2L7.6 3.5h4.8l1.4 2H16A1.5 1.5 0 0 1 17.5 7v7.5A1.5 1.5 0 0 1 16 16H4a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="10" cy="10.5" r="3.2"/></svg></div>
+    <div class="sk-ey">SKILL 02</div>
+    <div class="sk-n">4 STEPS</div>
+    <div class="sk-name">nb3-brand-campaign</div>
+    <div class="sk-file chip"><svg class="ic sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h4l2 2v8H3z"/><path d="M7 1v2h2"/></svg>run_campaign.ts</div>
+    <div class="sk-rule"></div>
+    <div class="sk-out-l">SHIPS</div>
+    <div class="sk-out">Ad-ready brand assets</div>
+    <div class="dots"><i></i><i></i><i></i><i class="r"></i></div>
+  </div>
+
+  <div class="card" style="left:336px;top:376px">
+    <div class="badge">1</div>
+    <div class="ttl">15-25% macro</div>
+    <div class="frame">
+      <img class="cv" src="./assets/porsche-macro.jpg" alt="Carbon wing macro product shot" style="object-position:50% 45%">
+    </div>
+    <div class="chips"><span class="chip">2K</span><span class="chip">Hasselblad brief</span></div>
+  </div>
+
+  <div class="card" style="left:660px;top:376px">
+    <div class="badge">2</div>
+    <div class="ttl">3-angle card chain</div>
+    <div class="frame">
+      <img class="half" src="./assets/porsche-card.jpg" alt="Collector certificate card render" style="object-position:50% 52%">
+      <svg class="side" viewBox="0 0 92 112" aria-hidden="true">
+        <rect class="f-tint" x="36" y="84" width="20" height="16" rx="2"/>
+        <rect class="ln-acc" x="36" y="84" width="20" height="16" rx="2"/>
+        <path class="ln-mut-d" d="M46,84 V28"/>
+        <path class="ln-acc" d="M50,84 L64,30"/>
+        <path class="ln-acc" d="M42,84 L32,30"/>
+        <rect class="f-card" x="40" y="16" width="12" height="9" rx="1.5"/><rect class="ln-mut" x="40" y="16" width="12" height="9" rx="1.5"/>
+        <rect class="f-card" x="60" y="18" width="12" height="9" rx="1.5"/><rect class="ln-acc" x="60" y="18" width="12" height="9" rx="1.5"/>
+        <rect class="f-card" x="24" y="18" width="12" height="9" rx="1.5"/><rect class="ln-acc" x="24" y="18" width="12" height="9" rx="1.5"/>
+        <text class="tx" x="46" y="10" text-anchor="middle">0°</text>
+        <text class="tx a" x="82" y="44" text-anchor="middle">15°</text>
+        <text class="tx a" x="14" y="44" text-anchor="middle">10°</text>
+      </svg>
+    </div>
+    <div class="chips"><span class="chip a"><mark>ref-locked</mark></span><span class="chip">15° + 10°</span></div>
+  </div>
+
+  <div class="card" style="left:984px;top:376px">
+    <div class="badge">3</div>
+    <div class="ttl">Hybrid SVG ad</div>
+    <div class="frame dk">
+      <img class="cv" src="./assets/leica-ad.png" alt="Camera ad with live text headline">
+      <div class="otag" style="left:8px;top:8px">&lt;text&gt;</div>
+    </div>
+    <div class="chips"><span class="chip">SVG_LAYERING</span><span class="chip a"><mark>live &lt;text&gt;</mark></span></div>
+  </div>
+
+  <div class="card ship" style="left:1308px;top:376px">
+    <div class="badge">4</div>
+    <div class="ttl"><mark>1-call</mark> layer split</div>
+    <div class="frame">
+      <img class="half" src="./assets/milan-night.jpg" alt="Desk scene split into background and cutout layers">
+      <svg class="side" viewBox="0 0 92 112" aria-hidden="true">
+        <defs><pattern id="chk2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="var(--card)"/><rect width="3" height="3" fill="var(--paper-2)"/><rect x="3" y="3" width="3" height="3" fill="var(--paper-2)"/></pattern></defs>
+        <rect class="f-p2" x="40" y="60" width="44" height="40" rx="2"/><rect class="ln-mut" x="40" y="60" width="44" height="40" rx="2"/>
+        <rect x="24" y="36" width="40" height="32" rx="2" fill="url(#chk2)"/><rect class="ln-acc-d" x="24" y="36" width="40" height="32" rx="2"/>
+        <rect x="8" y="12" width="40" height="32" rx="2" fill="url(#chk2)"/><rect class="ln-acc-d" x="8" y="12" width="40" height="32" rx="2"/>
+        <rect class="f-acc" x="14" y="18" width="12" height="10" rx="2"/>
+        <text class="tx" x="80" y="96" text-anchor="end">BG</text>
+        <text class="tx a" x="61" y="64" text-anchor="end">CUT</text>
+        <text class="tx a" x="45" y="40" text-anchor="end">CUT</text>
+      </svg>
+    </div>
+    <div class="chips"><span class="chip">BG + transparent cutouts</span></div>
+  </div>
+
+  <!-- ================= LANE 3 · nb3-3d-viewer ================= -->
+  <div class="skill" style="top:608px">
+    <div class="ibox"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5l6.5 3.75v7.5L10 17.5l-6.5-3.75v-7.5z"/><path d="M3.5 6.25L10 10l6.5-3.75M10 10v7.5"/></svg></div>
+    <div class="sk-ey">SKILL 03</div>
+    <div class="sk-n">4 STEPS</div>
+    <div class="sk-name">nb3-3d-viewer</div>
+    <div class="sk-file chip"><svg class="ic sm" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1h4l2 2v8H3z"/><path d="M7 1v2h2"/></svg>build_3d_viewer.ts</div>
+    <div class="sk-rule"></div>
+    <div class="sk-out-l">SHIPS</div>
+    <div class="sk-out">Relightable 3D embed</div>
+    <div class="dots"><i></i><i></i><i></i><i class="r"></i></div>
+  </div>
+
+  <div class="card" style="left:336px;top:608px">
+    <div class="badge">1</div>
+    <div class="ttl">Flat 2D photo</div>
+    <div class="frame">
+      <img class="cv" src="./assets/relight-albedo.jpg" alt="Flat photo of a bust, astrolabe and book">
+    </div>
+    <div class="chips"><span class="chip">any product or portrait</span></div>
+  </div>
+
+  <div class="card" style="left:660px;top:608px">
+    <div class="badge">2</div>
+    <div class="ttl">Depth map</div>
+    <div class="frame dk">
+      <img class="cv" src="./assets/relight-depth.jpg" alt="Grayscale depth map aligned to the photo">
+    </div>
+    <div class="chips"><span class="chip">1:1 pixel-aligned</span><span class="chip a"><mark>16-bit</mark></span></div>
+  </div>
+
+  <div class="card" style="left:984px;top:608px">
+    <div class="badge">3</div>
+    <div class="ttl">Normal map</div>
+    <div class="frame">
+      <img class="cv" src="./assets/relight-normal.jpg" alt="Tangent-space normal map of the scene">
+    </div>
+    <div class="chips"><span class="chip">OpenGL tangent RGB</span></div>
+  </div>
+
+  <div class="card ship" style="left:1308px;top:608px">
+    <div class="badge">4</div>
+    <div class="ttl">WebGL2 3D embed</div>
+    <div class="frame">
+      <svg class="ov" viewBox="0 0 228 112" aria-hidden="true">
+        <path class="ln-soft" d="M0,84 H228 M0,92 H228 M0,104 H228"/>
+        <path class="ln-soft" d="M100,84 L84,112 M100,84 L56,112 M100,84 L28,112 M100,84 L0,104 M100,84 L116,112 M100,84 L144,112 M100,84 L172,112 M100,84 L200,112 M100,84 L228,108"/>
+        <circle class="f-card" cx="100" cy="52" r="28"/>
+        <path class="f-tint" d="M100,24 A28,28 0 0 1 100,80 A14,28 0 0 0 100,24 Z"/>
+        <circle class="ln-ink" cx="100" cy="52" r="28"/>
+        <ellipse class="ln-mut" cx="100" cy="52" rx="28" ry="10"/>
+        <ellipse class="ln-mut" cx="100" cy="52" rx="12" ry="28"/>
+        <path class="ln-mut-d" d="M48,60 A52,16 0 0 0 152,60"/>
+        <path class="m-mut" d="M152,60 l-7,-1 l4,5 z"/>
+        <path class="ln-acc-d" d="M164,32 L124,44"/>
+        <circle class="f-acc" cx="168" cy="30" r="4"/>
+        <path class="ln-acc" d="M168,20 V16 M178,30 H182 M175,23 l3,-3 M161,23 l-3,-3 M175,37 l3,3"/>
+        <path class="f-card" d="M188,44 l0,16 l4,-4 l3,7 l3,-1.5 l-3,-7 l5.5,0 z"/>
+        <path class="ln-ink" d="M188,44 l0,16 l4,-4 l3,7 l3,-1.5 l-3,-7 l5.5,0 z"/>
+      </svg>
+      <div class="otag a" style="right:8px;bottom:8px"><mark>0 deps</mark></div>
+      <div class="otag" style="left:8px;top:8px">WebGL2</div>
+    </div>
+    <div class="chips"><span class="chip">orbit + live mouse light</span></div>
+  </div>
+
+  <!-- bottom strip -->
+  <div class="strip">
+    <div class="sc"><span class="lb">INSTALL</span><span class="sep"></span><svg class="ic s mu" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4a1 1 0 0 1 1-1h3.5l1.5 1.5h6a1 1 0 0 1 1 1V12a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z"/></svg><span>Drop into <mark>~/.claude/skills/</mark></span></div>
+    <div class="sc"><span class="lb">AGENTS</span><span class="sep"></span><svg class="ic s mu" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12M2 8h12M2 11.5h8"/><path d="M12 10.5l2 1.5-2 1.5"/></svg><span>Claude Code · Antigravity · Cursor · Codex</span></div>
+    <div class="sc"><span class="lb">RUNTIME</span><span class="sep"></span><svg class="ic s mu" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5" cy="8" r="3"/><path d="M8 8h6.5M12 8v2.5M14 8v2"/></svg><span>Bun + GEMINI_API_KEY</span></div>
+  </div>
+
+</div>
+</body>
+</html>
